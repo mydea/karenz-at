@@ -72,7 +72,7 @@
 }
 
 .react-date-picker__button {
-  @apply p-1 hover:bg-gray-100 rounded;
+  @apply rounded p-1 hover:bg-gray-100;
 }
 
 .react-date-picker__button:focus {
@@ -107,7 +107,7 @@
 }
 
 .react-calendar__month-view__weekdays__weekday {
-  @apply text-center text-xs font-medium text-gray-500 py-1;
+  @apply py-1 text-center text-xs font-medium text-gray-500;
 }
 
 .react-calendar__month-view__weekdays__weekday abbr {
@@ -115,7 +115,7 @@
 }
 
 .react-calendar__tile {
-  @apply rounded-full py-1.5 text-sm text-gray-700 hover:bg-gray-100 transition-colors;
+  @apply rounded-full py-1.5 text-sm text-gray-700 transition-colors hover:bg-gray-100;
 }
 
 .react-calendar__tile--now {
@@ -131,6 +131,5 @@
 }
 
 .react-calendar__tile:disabled {
-  @apply text-gray-300 cursor-not-allowed hover:bg-transparent;
+  @apply cursor-not-allowed text-gray-300 hover:bg-transparent;
 }
-

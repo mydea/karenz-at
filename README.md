@@ -12,6 +12,7 @@ Functionality:
 3. FAQ: A collection of relevant information, possibly linked to timeline.
 
 There should be a few data points the user has to enter which will be stored in local storage:
+
 1. Due date - can be in the past (actual) or in the future (estimated)
 2. Salary - the (average) monthly/yearly Salary of both parents in the recent past. Used as basis of calculation.
 3. Work start date - optionally, when each parent has started working. Only relevant if start was <6 months ago.

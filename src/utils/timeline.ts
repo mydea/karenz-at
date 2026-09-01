@@ -59,7 +59,7 @@ export function generateTimelineEvents(userData: UserData): TimelineEvent[] {
 
   // === Mutterschutz Period ===
   const hasWochengeld = hasWochengeldEntitlement(parent1);
-  
+
   if (mutterschutz.startDate && mutterschutz.endDate) {
     // Pre-birth Mutterschutz
     events.push({
@@ -262,7 +262,7 @@ function addDistributionPlanEvents(
   parent2Name?: string
 ): void {
   const getParentName = (parent: 'parent1' | 'parent2') =>
-    parent === 'parent1' ? (parent1Name || 'Elternteil 1') : (parent2Name || 'Elternteil 2');
+    parent === 'parent1' ? parent1Name || 'Elternteil 1' : parent2Name || 'Elternteil 2';
 
   blocks.forEach((block, index) => {
     const parentName = getParentName(block.parent);

@@ -138,10 +138,7 @@ export default function SettingsPage() {
       </div>
 
       {/* Birth conditions */}
-      <BirthConditionsSelector
-        values={userData.birthConditions}
-        onChange={updateBirthConditions}
-      />
+      <BirthConditionsSelector values={userData.birthConditions} onChange={updateBirthConditions} />
 
       {/* Model selector */}
       <ModelSelector
@@ -189,12 +186,22 @@ export default function SettingsPage() {
       {errors.length === 0 && userData.dueDate && (
         <div className="rounded-lg border border-primary-200 bg-primary-50 p-5">
           <div className="flex items-center gap-2">
-            <svg className="h-5 w-5 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+            <svg
+              className="h-5 w-5 text-primary-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M5 13l4 4L19 7"
+              />
             </svg>
             <p className="font-medium text-primary-900">Alle erforderlichen Daten eingegeben</p>
           </div>
-          
+
           <p className="mt-3 text-sm text-primary-800">
             Ihre Planung ist fertig! Entdecken Sie jetzt die nächsten Schritte:
           </p>
@@ -218,11 +225,17 @@ export default function SettingsPage() {
                 <p className="flex items-center gap-1 font-medium text-gray-900">
                   Zum Zeitplan
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 5l7 7-7 7"
+                    />
                   </svg>
                 </p>
                 <p className="mt-1 text-sm text-gray-600">
-                  Alle wichtigen Termine und Fristen auf einen Blick – von Mutterschutz bis Karenzende.
+                  Alle wichtigen Termine und Fristen auf einen Blick – von Mutterschutz bis
+                  Karenzende.
                 </p>
               </div>
             </Link>
@@ -245,11 +258,17 @@ export default function SettingsPage() {
                 <p className="flex items-center gap-1 font-medium text-gray-900">
                   Zum Rechner
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 5l7 7-7 7"
+                    />
                   </svg>
                 </p>
                 <p className="mt-1 text-sm text-gray-600">
-                  Berechnen Sie Ihr Wochengeld und Kinderbetreuungsgeld mit detaillierter Monatsübersicht.
+                  Berechnen Sie Ihr Wochengeld und Kinderbetreuungsgeld mit detaillierter
+                  Monatsübersicht.
                 </p>
               </div>
             </Link>

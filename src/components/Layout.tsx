@@ -74,7 +74,7 @@ export default function Layout() {
                 </a>
               </p>
             </div>
-            <p className="text-sm text-gray-400 whitespace-nowrap">Stand: Februar 2026</p>
+            <p className="whitespace-nowrap text-sm text-gray-400">Stand: Februar 2026</p>
           </div>
         </div>
       </footer>

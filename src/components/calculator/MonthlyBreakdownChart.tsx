@@ -49,19 +49,17 @@ function CustomTooltip({ active, payload, label }: CustomTooltipProps) {
   return (
     <div className="rounded-lg border border-gray-200 bg-white p-3 shadow-lg">
       <div className="mb-2 font-medium text-gray-900">{label}</div>
-      {payload.map((entry, index) => (
-        entry.value > 0 && (
-          <div key={index} className="flex items-center gap-2 text-sm">
-            <div
-              className="h-3 w-3 rounded"
-              style={{ backgroundColor: entry.color }}
-            />
-            <span className="text-gray-600">{entry.name}:</span>
-            <span className="font-medium">{formatCurrency(entry.value)}</span>
-          </div>
-        )
-      ))}
-      {payload.length > 1 && payload.some(p => p.value > 0) && (
+      {payload.map(
+        (entry, index) =>
+          entry.value > 0 && (
+            <div key={index} className="flex items-center gap-2 text-sm">
+              <div className="h-3 w-3 rounded" style={{ backgroundColor: entry.color }} />
+              <span className="text-gray-600">{entry.name}:</span>
+              <span className="font-medium">{formatCurrency(entry.value)}</span>
+            </div>
+          )
+      )}
+      {payload.length > 1 && payload.some((p) => p.value > 0) && (
         <div className="mt-2 border-t border-gray-200 pt-2 text-sm font-semibold">
           Gesamt: {formatCurrency(total)}
         </div>
@@ -70,7 +68,20 @@ function CustomTooltip({ active, payload, label }: CustomTooltipProps) {
   );
 }
 
-const SHORT_MONTHS = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+const SHORT_MONTHS = [
+  'Jan',
+  'Feb',
+  'Mär',
+  'Apr',
+  'Mai',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Okt',
+  'Nov',
+  'Dez',
+];
 
 function formatShortLabel(month: string): string {
   // month is in format "YYYY-MM"
@@ -80,10 +91,7 @@ function formatShortLabel(month: string): string {
   return `${SHORT_MONTHS[monthIndex]} '${shortYear}`;
 }
 
-export function MonthlyBreakdownChart({
-  data,
-  regularMonthlyIncome,
-}: MonthlyBreakdownChartProps) {
+export function MonthlyBreakdownChart({ data, regularMonthlyIncome }: MonthlyBreakdownChartProps) {
   if (data.length === 0) {
     return (
       <div className="flex h-64 items-center justify-center rounded-lg border border-dashed border-gray-300 bg-gray-50">
@@ -129,8 +137,8 @@ export function MonthlyBreakdownChart({
               width={50}
             />
             <Tooltip content={<CustomTooltip />} />
-            <Legend 
-              verticalAlign="top" 
+            <Legend
+              verticalAlign="top"
               height={32}
               iconType="circle"
               iconSize={8}
@@ -181,15 +189,11 @@ export function MonthlyBreakdownChart({
         </div>
         <div className="rounded-lg bg-blue-50 p-3">
           <div className="text-blue-600">KBG</div>
-          <div className="text-lg font-semibold text-blue-700">
-            {formatCurrency(totalKbg)}
-          </div>
+          <div className="text-lg font-semibold text-blue-700">{formatCurrency(totalKbg)}</div>
         </div>
         <div className="rounded-lg bg-primary-50 p-3">
           <div className="text-primary-600">Gesamt</div>
-          <div className="text-lg font-semibold text-primary-700">
-            {formatCurrency(grandTotal)}
-          </div>
+          <div className="text-lg font-semibold text-primary-700">{formatCurrency(grandTotal)}</div>
         </div>
       </div>
     </div>

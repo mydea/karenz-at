@@ -1,6 +1,12 @@
 import { useCallback, useEffect } from 'react';
 import { useLocalStorage } from './useLocalStorage';
-import type { UserData, ParentData, ChildcareAllowanceModel, DistributionBlock, BirthCondition } from '@/types';
+import type {
+  UserData,
+  ParentData,
+  ChildcareAllowanceModel,
+  DistributionBlock,
+  BirthCondition,
+} from '@/types';
 import { FLAT_RATE_CONFIG } from '@/data/constants';
 
 const STORAGE_KEY = 'karenz-user-data';
@@ -38,7 +44,8 @@ function migrateParentData(parent: OldParentData | ParentData): ParentData {
   return {
     name: parent.name,
     // Migrate old monthlySalary to monthlyNetIncome (assume ~70% net of gross as approximation)
-    monthlyNetIncome: parent.monthlyNetIncome ?? (oldParent.monthlySalary ? oldParent.monthlySalary * 0.7 : 0),
+    monthlyNetIncome:
+      parent.monthlyNetIncome ?? (oldParent.monthlySalary ? oldParent.monthlySalary * 0.7 : 0),
     hasWorked182Days: parent.hasWorked182Days,
     employmentStatus: parent.employmentStatus ?? 'employed',
     dailyUnemploymentBenefit: parent.dailyUnemploymentBenefit,
@@ -55,14 +62,14 @@ export function useUserData() {
   useEffect(() => {
     const oldParent1 = userData.parent1 as OldParentData;
     const oldParent2 = userData.parent2 as OldParentData;
-    
+
     // Check if migration is needed (old format had monthlySalary or missing employmentStatus)
-    const needsMigration = 
-      'monthlySalary' in oldParent1 || 
+    const needsMigration =
+      'monthlySalary' in oldParent1 ||
       'monthlySalary' in oldParent2 ||
       !oldParent1.employmentStatus ||
       !oldParent2.employmentStatus;
-      
+
     if (needsMigration) {
       setUserData((prev) => ({
         ...prev,
@@ -125,10 +132,10 @@ export function useUserData() {
   // Note: For mothers without employment (notEmployed), income can be 0
   const isDataComplete =
     userData.dueDate !== '' &&
-    (userData.parent1.monthlyNetIncome > 0 || 
-     userData.parent2.monthlyNetIncome > 0 ||
-     userData.parent1.employmentStatus === 'notEmployed' ||
-     userData.parent1.employmentStatus === 'marginallyEmployed');
+    (userData.parent1.monthlyNetIncome > 0 ||
+      userData.parent2.monthlyNetIncome > 0 ||
+      userData.parent1.employmentStatus === 'notEmployed' ||
+      userData.parent1.employmentStatus === 'marginallyEmployed');
 
   return {
     userData,

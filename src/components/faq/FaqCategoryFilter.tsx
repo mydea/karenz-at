@@ -10,11 +10,7 @@ interface FaqCategoryFilterProps {
   onSelect: (category: FaqCategory | null) => void;
 }
 
-export function FaqCategoryFilter({
-  categories,
-  selected,
-  onSelect,
-}: FaqCategoryFilterProps) {
+export function FaqCategoryFilter({ categories, selected, onSelect }: FaqCategoryFilterProps) {
   return (
     <div className="flex flex-wrap gap-2">
       <button

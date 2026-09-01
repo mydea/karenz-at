@@ -44,10 +44,7 @@ export function IncomeComparison({
             <span className="font-semibold">{formatCurrency(regularMonthlyIncome)}</span>
           </div>
           <div className="h-6 w-full rounded-full bg-gray-200">
-            <div
-              className="h-full rounded-full bg-gray-500"
-              style={{ width: '100%' }}
-            />
+            <div className="h-full rounded-full bg-gray-500" style={{ width: '100%' }} />
           </div>
         </div>
 
@@ -69,25 +66,27 @@ export function IncomeComparison({
       </div>
 
       {/* Difference Summary */}
-      <div className={`rounded-lg p-4 ${
-        isPositive ? 'bg-primary-50' : 'bg-amber-50'
-      }`}>
+      <div className={`rounded-lg p-4 ${isPositive ? 'bg-primary-50' : 'bg-amber-50'}`}>
         <div className="flex items-center justify-between">
           <div>
             <div className="text-sm text-gray-600">Monatliche Differenz</div>
-            <div className={`text-lg font-semibold ${
-              isPositive ? 'text-primary-700' : 'text-amber-700'
-            }`}>
-              {isPositive ? '+' : ''}{formatCurrency(averageBenefitMonthly - regularMonthlyIncome)}
+            <div
+              className={`text-lg font-semibold ${
+                isPositive ? 'text-primary-700' : 'text-amber-700'
+              }`}
+            >
+              {isPositive ? '+' : ''}
+              {formatCurrency(averageBenefitMonthly - regularMonthlyIncome)}
             </div>
           </div>
-          <div className={`rounded-full px-4 py-2 ${
-            isPositive 
-              ? 'bg-primary-100 text-primary-800' 
-              : 'bg-amber-100 text-amber-800'
-          }`}>
+          <div
+            className={`rounded-full px-4 py-2 ${
+              isPositive ? 'bg-primary-100 text-primary-800' : 'bg-amber-100 text-amber-800'
+            }`}
+          >
             <span className="text-xl font-bold">
-              {isPositive ? '+' : '-'}{absPercent}%
+              {isPositive ? '+' : '-'}
+              {absPercent}%
             </span>
           </div>
         </div>
@@ -95,7 +94,7 @@ export function IncomeComparison({
 
       {/* Info Note */}
       <p className="text-xs text-gray-500">
-        <span className="font-medium">Hinweis:</span> Wochengeld und KBG sind steuerfrei und werden 
+        <span className="font-medium">Hinweis:</span> Wochengeld und KBG sind steuerfrei und werden
         hier mit Ihrem Nettoeinkommen verglichen.
       </p>
     </div>

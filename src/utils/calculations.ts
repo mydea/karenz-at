@@ -83,10 +83,7 @@ export function calculateKbgStartDate(
 /**
  * Calculate flat-rate daily rate based on duration.
  */
-export function calculateFlatRateDailyRate(
-  durationDays: number,
-  isBothParents: boolean
-): number {
+export function calculateFlatRateDailyRate(durationDays: number, isBothParents: boolean): number {
   const minDays = isBothParents
     ? FLAT_RATE_CONFIG.minDaysBothParents
     : FLAT_RATE_CONFIG.minDaysSingleParent;
@@ -105,10 +102,10 @@ export function calculateFlatRateDailyRate(
 /**
  * Calculate income-based daily rate.
  * Based on 80% of Wochengeld, which is based on net income.
- * 
+ *
  * The input is average monthly net income from the 3 months before Mutterschutz.
  * Wochengeld = average daily net income, KBG = 80% of Wochengeld.
- * 
+ *
  * Source: https://www.bundeskanzleramt.gv.at/agenda/familie/kinderbetreuungsgeld
  */
 export function calculateIncomeBasedDailyRate(monthlyNetIncome: number): number {
@@ -130,12 +127,12 @@ export function calculateIncomeBasedDailyRate(monthlyNetIncome: number): number 
 
 /**
  * Calculate daily Wochengeld (maternity allowance) based on employment status.
- * 
+ *
  * - employed: Average daily net income (monthlyNetIncome / 30)
  * - unemployed: 180% of daily unemployment benefit
  * - marginallyEmployed: Fixed minimum rate (€12.19/day in 2026)
  * - notEmployed: No Wochengeld entitlement (€0)
- * 
+ *
  * @param parent Parent data including employment status and income
  */
 export function calculateDailyWochengeld(parent: ParentData): number {
@@ -175,7 +172,7 @@ export function hasWochengeldEntitlement(parent: ParentData): boolean {
 
 /**
  * Calculate total Wochengeld for the Mutterschutz period.
- * 
+ *
  * Important: During post-birth Mutterschutz, if Wochengeld is lower than KBG,
  * a difference payment (Differenzzahlung) is made to top up to the KBG rate.
  * This is handled separately in calculateFullResults.
@@ -195,16 +192,23 @@ export function calculateTotalWochengeld(
   const hasEntitlement = hasWochengeldEntitlement(parent);
   const dailyWochengeld = calculateDailyWochengeld(parent);
   const mutterschutz = calculateMutterschutz(dueDate, birthConditions);
-  
+
   if (!mutterschutz.startDate || !mutterschutz.endDate) {
-    return { dailyWochengeld: 0, totalWochengeld: 0, durationDays: 0, preBirthDays: 0, postBirthDays: 0, hasEntitlement };
+    return {
+      dailyWochengeld: 0,
+      totalWochengeld: 0,
+      durationDays: 0,
+      preBirthDays: 0,
+      postBirthDays: 0,
+      hasEntitlement,
+    };
   }
-  
+
   // Calculate pre-birth and post-birth days separately
   const preBirthDays = MUTTERSCHUTZ_CONFIG.weeksBeforeBirth * 7;
   const postBirthDays = mutterschutz.weeksAfterBirth * 7;
   const durationDays = preBirthDays + postBirthDays;
-  
+
   return {
     dailyWochengeld,
     totalWochengeld: dailyWochengeld * durationDays,
@@ -226,10 +230,7 @@ export function calculateFlatRateTotal(): number {
 /**
  * Calculate income-based total for a given duration.
  */
-export function calculateIncomeBasedTotal(
-  annualGrossIncome: number,
-  durationDays: number
-): number {
+export function calculateIncomeBasedTotal(annualGrossIncome: number, durationDays: number): number {
   const dailyRate = calculateIncomeBasedDailyRate(annualGrossIncome);
   return dailyRate * durationDays;
 }
@@ -266,14 +267,14 @@ export function calculatePartnershipBonus(distributionPlan: DistributionBlock[])
 
 /**
  * Calculate multiple birth supplement for pauschales KBG (Konto).
- * 
+ *
  * The supplement is 50% of the daily KBG rate per additional child:
  * - Twins: 1.5x the daily rate (50% extra)
  * - Triplets: 2x the daily rate (100% extra)
- * 
+ *
  * Note: This only applies to pauschales KBG, NOT to income-based KBG.
  * Source: https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/finanzielle-unterstuetzungen/3/2/Seite.080624
- * 
+ *
  * @param birthConditions Birth conditions (twins, triplets, etc.)
  * @param durationDays Number of days
  * @param dailyKbgRate The daily KBG rate (flat-rate)
@@ -320,10 +321,7 @@ export function compareBothModels(
   const flatRateTotal = flatRateDailyRate * chosenDurationDays;
 
   // Income-based calculations (use higher earning parent's income)
-  const higherMonthlyNet = Math.max(
-    parent1.monthlyNetIncome,
-    parent2.monthlyNetIncome
-  );
+  const higherMonthlyNet = Math.max(parent1.monthlyNetIncome, parent2.monthlyNetIncome);
   const incomeBasedDailyRate = calculateIncomeBasedDailyRate(higherMonthlyNet);
   const incomeBasedMaxDays = isBothParents
     ? INCOME_BASED_CONFIG.maxDaysBothParents
@@ -434,9 +432,7 @@ export function calculateMonthlyBreakdown(
   const birthDateObj = birthDate ? parseDate(birthDate) : null;
 
   // Sort KBG blocks by start date
-  const sortedBlocks = [...distributionPlan].sort((a, b) =>
-    a.startDate.localeCompare(b.startDate)
-  );
+  const sortedBlocks = [...distributionPlan].sort((a, b) => a.startDate.localeCompare(b.startDate));
 
   // Iterate month by month
   let currentDate = startOfMonth(overallStart);
@@ -452,7 +448,7 @@ export function calculateMonthlyBreakdown(
       if (!isAfter(mutterschutzStartDate, monthEnd) && !isBefore(mutterschutzEndDate, monthStart)) {
         const overlapStart = maxDate([mutterschutzStartDate, monthStart]);
         const overlapEnd = minDate([mutterschutzEndDate, monthEnd]);
-        
+
         // Split into pre-birth and post-birth days
         if (birthDateObj) {
           // Pre-birth days (before birth date)
@@ -483,7 +479,12 @@ export function calculateMonthlyBreakdown(
       const blockStart = parseDate(block.startDate);
       const blockEnd = parseDate(block.endDate);
 
-      if (blockStart && blockEnd && !isAfter(blockStart, monthEnd) && !isBefore(blockEnd, monthStart)) {
+      if (
+        blockStart &&
+        blockEnd &&
+        !isAfter(blockStart, monthEnd) &&
+        !isBefore(blockEnd, monthStart)
+      ) {
         const overlapStart = maxDate([blockStart, monthStart]);
         const overlapEnd = minDate([blockEnd, monthEnd]);
         const overlapDays = differenceInDays(overlapEnd, overlapStart) + 1;
@@ -592,9 +593,7 @@ export function calculateFullResults(
   const totalWochengeld = wochengeldResult.totalWochengeld + kbgDifferencePayment;
 
   // Effective daily rate during post-birth Mutterschutz (for display)
-  const effectivePostBirthDailyRate = hasWochengeld
-    ? Math.max(dailyWochengeld, dailyKbgRate)
-    : 0;
+  const effectivePostBirthDailyRate = hasWochengeld ? Math.max(dailyWochengeld, dailyKbgRate) : 0;
 
   const monthlyKbgRate = dailyKbgRate * 30;
   const totalKbgAmount = dailyKbgRate * totalKbgDays;
@@ -675,7 +674,7 @@ export function calculateFullResults(
     parentBreakdown: {
       parent1: {
         days: parent1KbgDays + mutterschutzDurationDays, // Include Mutterschutz
-        amount: (parent1KbgDays * dailyKbgRate) + totalWochengeld,
+        amount: parent1KbgDays * dailyKbgRate + totalWochengeld,
       },
       parent2: {
         days: parent2KbgDays,

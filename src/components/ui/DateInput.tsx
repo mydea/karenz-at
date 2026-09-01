@@ -44,7 +44,12 @@ export function DateInput({ value, onChange, disabled, min, max }: DateInputProp
         locale="de-AT"
         clearIcon={null}
         calendarIcon={
-          <svg className="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg
+            className="h-5 w-5 text-gray-400"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -64,8 +69,18 @@ export function DateInput({ value, onChange, disabled, min, max }: DateInputProp
           },
           formatMonthYear: (_locale, date) => {
             const months = [
-              'Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni',
-              'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember',
+              'Jänner',
+              'Februar',
+              'März',
+              'April',
+              'Mai',
+              'Juni',
+              'Juli',
+              'August',
+              'September',
+              'Oktober',
+              'November',
+              'Dezember',
             ];
             return `${months[date.getMonth()]} ${date.getFullYear()}`;
           },

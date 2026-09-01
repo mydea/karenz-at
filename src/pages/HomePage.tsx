@@ -44,9 +44,9 @@ export default function HomePage() {
             <h3 className="font-semibold text-amber-800">Wichtiger Hinweis</h3>
             <p className="mt-1 text-sm text-amber-700">
               Diese Website dient ausschließlich zu Informationszwecken und ersetzt keine
-              professionelle Beratung. Alle Angaben sind ohne Gewähr – Daten können fehlerhaft
-              oder nicht mehr aktuell sein. Für verbindliche Auskünfte wenden Sie sich bitte an
-              die zuständigen Behörden (ÖGK, AMS, Finanzamt) oder eine Rechtsberatung.
+              professionelle Beratung. Alle Angaben sind ohne Gewähr – Daten können fehlerhaft oder
+              nicht mehr aktuell sein. Für verbindliche Auskünfte wenden Sie sich bitte an die
+              zuständigen Behörden (ÖGK, AMS, Finanzamt) oder eine Rechtsberatung.
             </p>
           </div>
         </div>
@@ -105,7 +105,9 @@ export default function HomePage() {
           </li>
           <li className="flex items-start gap-2">
             <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary-500" />
-            <span>Werdende Eltern, die ihre Karenz und das Kinderbetreuungsgeld planen möchten</span>
+            <span>
+              Werdende Eltern, die ihre Karenz und das Kinderbetreuungsgeld planen möchten
+            </span>
           </li>
           <li className="flex items-start gap-2">
             <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-gray-300" />

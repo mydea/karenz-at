@@ -38,11 +38,14 @@ export function BirthConditionsSelector({ values, onChange }: BirthConditionsSel
   // If twins is selected, remove triplets and vice versa
   const handleChange = (newValues: BirthCondition[]) => {
     // Can't have both twins and triplets
-    if (newValues.includes(BirthCondition.TWINS) && newValues.includes(BirthCondition.TRIPLETS_OR_MORE)) {
+    if (
+      newValues.includes(BirthCondition.TWINS) &&
+      newValues.includes(BirthCondition.TRIPLETS_OR_MORE)
+    ) {
       // Keep the most recently added one
       const hadTwins = values.includes(BirthCondition.TWINS);
       const hadTriplets = values.includes(BirthCondition.TRIPLETS_OR_MORE);
-      
+
       if (hadTwins && !hadTriplets) {
         // Triplets was just added, remove twins
         newValues = newValues.filter((v) => v !== BirthCondition.TWINS);
@@ -51,7 +54,7 @@ export function BirthConditionsSelector({ values, onChange }: BirthConditionsSel
         newValues = newValues.filter((v) => v !== BirthCondition.TRIPLETS_OR_MORE);
       }
     }
-    
+
     onChange(newValues);
   };
 
@@ -64,11 +67,7 @@ export function BirthConditionsSelector({ values, onChange }: BirthConditionsSel
         </p>
       </div>
 
-      <CheckboxGroup
-        values={values}
-        onChange={handleChange}
-        options={BIRTH_CONDITION_OPTIONS}
-      />
+      <CheckboxGroup values={values} onChange={handleChange} options={BIRTH_CONDITION_OPTIONS} />
 
       {values.length > 0 && (
         <div className="rounded-lg border border-blue-200 bg-blue-50 p-3">

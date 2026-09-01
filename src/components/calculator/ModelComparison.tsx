@@ -23,7 +23,8 @@ function formatDays(days: number): string {
 }
 
 const REASON_MESSAGES: Record<string, string> = {
-  notEligibleForIncomeBased: 'Einkommensabhängiges Modell nicht verfügbar (182 Tage Voraussetzung nicht erfüllt)',
+  notEligibleForIncomeBased:
+    'Einkommensabhängiges Modell nicht verfügbar (182 Tage Voraussetzung nicht erfüllt)',
   higherTotalIncomeBased: 'Das einkommensabhängige Modell ergibt bei Ihrem Einkommen mehr Geld',
   higherTotalFlatRate: 'Das pauschale Modell ist bei Ihrer gewählten Bezugsdauer vorteilhafter',
   longerDurationFlatRate: 'Das pauschale Modell ermöglicht eine längere Bezugsdauer',
@@ -40,23 +41,32 @@ export function ModelComparison({
   return (
     <div className="space-y-4">
       {/* Recommendation Banner */}
-      <div className={`rounded-lg p-4 ${
-        recommendation === 'flatRate' 
-          ? 'bg-amber-50 border border-amber-200' 
-          : recommendation === 'incomeBased'
-            ? 'bg-primary-50 border border-primary-200'
-            : 'bg-gray-50 border border-gray-200'
-      }`}>
+      <div
+        className={`rounded-lg p-4 ${
+          recommendation === 'flatRate'
+            ? 'border border-amber-200 bg-amber-50'
+            : recommendation === 'incomeBased'
+              ? 'border border-primary-200 bg-primary-50'
+              : 'border border-gray-200 bg-gray-50'
+        }`}
+      >
         <div className="flex items-start gap-3">
-          <div className={`mt-0.5 rounded-full p-1 ${
-            recommendation === 'flatRate' 
-              ? 'bg-amber-100 text-amber-600' 
-              : recommendation === 'incomeBased'
-                ? 'bg-primary-100 text-primary-600'
-                : 'bg-gray-100 text-gray-600'
-          }`}>
+          <div
+            className={`mt-0.5 rounded-full p-1 ${
+              recommendation === 'flatRate'
+                ? 'bg-amber-100 text-amber-600'
+                : recommendation === 'incomeBased'
+                  ? 'bg-primary-100 text-primary-600'
+                  : 'bg-gray-100 text-gray-600'
+            }`}
+          >
             <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
             </svg>
           </div>
           <div>
@@ -75,7 +85,7 @@ export function ModelComparison({
       {/* Comparison Cards */}
       <div className="grid gap-4 md:grid-cols-2">
         {/* Flat Rate Card */}
-        <div 
+        <div
           className={`relative cursor-pointer rounded-xl border-2 p-5 transition-all ${
             selectedModel === 'flatRate'
               ? 'border-amber-400 bg-amber-50 shadow-md'
@@ -88,11 +98,13 @@ export function ModelComparison({
               Empfohlen
             </div>
           )}
-          
+
           <div className="mb-4 flex items-center justify-between">
             <h3 className="font-semibold text-gray-900">Pauschales KBG (Konto)</h3>
             {selectedModel === 'flatRate' && (
-              <span className="rounded-full bg-amber-500 px-2 py-0.5 text-xs text-white">Gewählt</span>
+              <span className="rounded-full bg-amber-500 px-2 py-0.5 text-xs text-white">
+                Gewählt
+              </span>
             )}
           </div>
 
@@ -120,16 +132,17 @@ export function ModelComparison({
           </div>
 
           <div className="mt-4 text-xs text-gray-500">
-            ✓ Flexible Bezugsdauer wählbar<br />
-            ✓ Keine Beschäftigungsvoraussetzung<br />
-            ✓ Höhere Zuverdienstgrenze (€18.000/Jahr)
+            ✓ Flexible Bezugsdauer wählbar
+            <br />
+            ✓ Keine Beschäftigungsvoraussetzung
+            <br />✓ Höhere Zuverdienstgrenze (€18.000/Jahr)
           </div>
         </div>
 
         {/* Income-Based Card */}
-        <div 
+        <div
           className={`relative cursor-pointer rounded-xl border-2 p-5 transition-all ${
-            !incomeBased.eligible 
+            !incomeBased.eligible
               ? 'border-gray-200 bg-gray-50 opacity-60'
               : selectedModel === 'incomeBased'
                 ? 'border-primary-400 bg-primary-50 shadow-md'
@@ -142,11 +155,13 @@ export function ModelComparison({
               Empfohlen
             </div>
           )}
-          
+
           <div className="mb-4 flex items-center justify-between">
             <h3 className="font-semibold text-gray-900">Einkommensabhängiges KBG</h3>
             {selectedModel === 'incomeBased' && (
-              <span className="rounded-full bg-primary-500 px-2 py-0.5 text-xs text-white">Gewählt</span>
+              <span className="rounded-full bg-primary-500 px-2 py-0.5 text-xs text-white">
+                Gewählt
+              </span>
             )}
             {!incomeBased.eligible && (
               <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs text-red-600">
@@ -181,13 +196,15 @@ export function ModelComparison({
           <div className="mt-4 text-xs text-gray-500">
             {incomeBased.eligible ? (
               <>
-                ✓ 80% des Einkommens<br />
-                ✓ Höherer Tagessatz bei gutem Einkommen<br />
-                ✗ Kürzere Bezugsdauer (max. 14 Monate)
+                ✓ 80% des Einkommens
+                <br />
+                ✓ Höherer Tagessatz bei gutem Einkommen
+                <br />✗ Kürzere Bezugsdauer (max. 14 Monate)
               </>
             ) : (
               <>
-                ✗ 182 Tage Beschäftigung vor Geburt erforderlich<br />
+                ✗ 182 Tage Beschäftigung vor Geburt erforderlich
+                <br />
                 Mindestens ein Elternteil muss die Voraussetzung erfüllen
               </>
             )}

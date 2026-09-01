@@ -27,13 +27,14 @@ export default function CalculatorPage() {
       userData.distributionPlan.reduce((sum, b) => sum + b.durationDays, 0) ||
       456;
 
-    return compareBothModels(
-      userData.parent1,
-      userData.parent2,
-      durationDays,
-      isBothParents
-    );
-  }, [userData.parent1, userData.parent2, userData.selectedModel, userData.distributionPlan, isBothParents]);
+    return compareBothModels(userData.parent1, userData.parent2, durationDays, isBothParents);
+  }, [
+    userData.parent1,
+    userData.parent2,
+    userData.selectedModel,
+    userData.distributionPlan,
+    isBothParents,
+  ]);
 
   // Calculate full results
   const results = useMemo(() => {
@@ -89,30 +90,18 @@ export default function CalculatorPage() {
               d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"
             />
           </svg>
-          <h3 className="mt-4 text-lg font-medium text-gray-900">
-            Daten erforderlich
-          </h3>
+          <h3 className="mt-4 text-lg font-medium text-gray-900">Daten erforderlich</h3>
           <p className="mt-2 text-gray-500">
-            Bitte geben Sie zuerst Ihre Daten in den Einstellungen ein, um die
-            Berechnung durchzuführen.
+            Bitte geben Sie zuerst Ihre Daten in den Einstellungen ein, um die Berechnung
+            durchzuführen.
           </p>
           <Link
             to="/einstellungen"
             className="mt-6 inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
           >
             Zu den Einstellungen
-            <svg
-              className="ml-2 h-4 w-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M9 5l7 7-7 7"
-              />
+            <svg className="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           </Link>
         </div>
@@ -132,9 +121,7 @@ export default function CalculatorPage() {
 
       {/* Model Comparison Section */}
       <section>
-        <h2 className="mb-4 text-lg font-semibold text-gray-900">
-          Modellvergleich
-        </h2>
+        <h2 className="mb-4 text-lg font-semibold text-gray-900">Modellvergleich</h2>
         <ModelComparison
           comparison={comparison}
           selectedModel={userData.selectedModel.type}
@@ -147,9 +134,7 @@ export default function CalculatorPage() {
         <>
           {/* Summary Cards */}
           <section>
-            <h2 className="mb-4 text-lg font-semibold text-gray-900">
-              Ihre Leistungen
-            </h2>
+            <h2 className="mb-4 text-lg font-semibold text-gray-900">Ihre Leistungen</h2>
             <SummaryCards
               mutterschutz={{
                 durationDays: results.mutterschutz.durationDays,
@@ -191,9 +176,7 @@ export default function CalculatorPage() {
 
           {/* Monthly Breakdown Chart */}
           <section>
-            <h2 className="mb-4 text-lg font-semibold text-gray-900">
-              Monatliche Zahlungen
-            </h2>
+            <h2 className="mb-4 text-lg font-semibold text-gray-900">Monatliche Zahlungen</h2>
             <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
               <MonthlyBreakdownChart
                 data={results.monthlyBreakdown}
@@ -223,12 +206,10 @@ export default function CalculatorPage() {
                 </svg>
               </div>
               <div>
-                <h3 className="font-medium text-amber-800">
-                  Bezugsplan erforderlich
-                </h3>
+                <h3 className="font-medium text-amber-800">Bezugsplan erforderlich</h3>
                 <p className="mt-1 text-sm text-amber-700">
-                  Erstellen Sie in den Einstellungen einen Bezugsplan, um die
-                  detaillierte Berechnung und monatliche Aufschlüsselung zu sehen.
+                  Erstellen Sie in den Einstellungen einen Bezugsplan, um die detaillierte
+                  Berechnung und monatliche Aufschlüsselung zu sehen.
                 </p>
                 <Link
                   to="/einstellungen"
@@ -312,18 +293,21 @@ export default function CalculatorPage() {
           <li className="flex gap-2">
             <span className="text-gray-400">•</span>
             <span>
-              Der Familienbonus Plus ist ein Steuerabsetzbetrag und erfordert ausreichende Steuerlast.
+              Der Familienbonus Plus ist ein Steuerabsetzbetrag und erfordert ausreichende
+              Steuerlast.
             </span>
           </li>
           <li className="flex gap-2">
             <span className="text-gray-400">•</span>
             <span>
-              Zuverdienstgrenzen: €18.000/Jahr (pauschales KBG) bzw. €8.600/Jahr (einkommensabhängiges KBG).
+              Zuverdienstgrenzen: €18.000/Jahr (pauschales KBG) bzw. €8.600/Jahr
+              (einkommensabhängiges KBG).
             </span>
           </li>
         </ul>
         <p className="mt-4 text-xs text-gray-500">
-          Für verbindliche Auskünfte wenden Sie sich bitte an die ÖGK oder Ihre zuständige Krankenkasse.
+          Für verbindliche Auskünfte wenden Sie sich bitte an die ÖGK oder Ihre zuständige
+          Krankenkasse.
         </p>
       </section>
     </div>

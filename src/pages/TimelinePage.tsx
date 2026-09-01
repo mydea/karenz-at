@@ -25,7 +25,8 @@ const ALL_CATEGORIES: TimelineEventCategory[] = [
 
 export default function TimelinePage() {
   const { userData } = useUserData();
-  const [selectedCategories, setSelectedCategories] = useState<TimelineEventCategory[]>(ALL_CATEGORIES);
+  const [selectedCategories, setSelectedCategories] =
+    useState<TimelineEventCategory[]>(ALL_CATEGORIES);
   const [showPastEvents, setShowPastEvents] = useState(true);
 
   // Generate events from user data
@@ -64,9 +65,7 @@ export default function TimelinePage() {
   // Toggle category filter
   const toggleCategory = (category: TimelineEventCategory) => {
     setSelectedCategories((prev) =>
-      prev.includes(category)
-        ? prev.filter((c) => c !== category)
-        : [...prev, category]
+      prev.includes(category) ? prev.filter((c) => c !== category) : [...prev, category]
     );
   };
 
@@ -90,8 +89,18 @@ export default function TimelinePage() {
     const year = parts[0] ?? '';
     const month = parts[1] ?? '01';
     const monthNames = [
-      'Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni',
-      'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember',
+      'Jänner',
+      'Februar',
+      'März',
+      'April',
+      'Mai',
+      'Juni',
+      'Juli',
+      'August',
+      'September',
+      'Oktober',
+      'November',
+      'Dezember',
     ];
     return `${monthNames[parseInt(month) - 1]} ${year}`;
   };
@@ -111,7 +120,7 @@ export default function TimelinePage() {
         </div>
 
         <div className="card">
-          <div className="text-center py-12">
+          <div className="py-12 text-center">
             <svg
               className="mx-auto h-12 w-12 text-gray-400"
               fill="none"
@@ -125,9 +134,7 @@ export default function TimelinePage() {
                 d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
               />
             </svg>
-            <h3 className="mt-4 text-lg font-medium text-gray-900">
-              Keine Daten vorhanden
-            </h3>
+            <h3 className="mt-4 text-lg font-medium text-gray-900">Keine Daten vorhanden</h3>
             <p className="mt-2 text-gray-500">
               Bitte geben Sie zuerst den Geburtstermin in den Einstellungen ein.
             </p>
@@ -188,16 +195,14 @@ export default function TimelinePage() {
           </div>
           <div>
             <p className="text-sm text-gray-500">Heute</p>
-            <p className="text-lg font-semibold text-gray-900">
-              {formatDateGerman(today)}
-            </p>
+            <p className="text-lg font-semibold text-gray-900">{formatDateGerman(today)}</p>
           </div>
         </div>
       </div>
 
       {/* Filters */}
       <div className="card">
-        <h3 className="text-sm font-medium text-gray-900 mb-3">Filter</h3>
+        <h3 className="mb-3 text-sm font-medium text-gray-900">Filter</h3>
         <div className="flex flex-wrap gap-2">
           {ALL_CATEGORIES.map((category) => {
             const info = getCategoryInfo(category);
@@ -227,7 +232,7 @@ export default function TimelinePage() {
           })}
         </div>
         <div className="mt-3 flex items-center gap-2">
-          <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
+          <label className="flex cursor-pointer items-center gap-2 text-sm text-gray-600">
             <input
               type="checkbox"
               checked={showPastEvents}
@@ -242,14 +247,14 @@ export default function TimelinePage() {
       {/* Timeline */}
       <div className="space-y-6">
         {sortedMonths.length === 0 ? (
-          <div className="card text-center py-8 text-gray-500">
+          <div className="card py-8 text-center text-gray-500">
             Keine Termine für die ausgewählten Filter.
           </div>
         ) : (
           sortedMonths.map((monthKey) => (
             <div key={monthKey}>
               {/* Month Header */}
-              <h2 className="text-lg font-semibold text-gray-900 mb-3 sticky top-0 bg-gray-50 py-2 -mx-4 px-4 sm:-mx-6 sm:px-6">
+              <h2 className="sticky top-0 -mx-4 mb-3 bg-gray-50 px-4 py-2 text-lg font-semibold text-gray-900 sm:-mx-6 sm:px-6">
                 {formatMonthHeader(monthKey)}
               </h2>
 
@@ -306,19 +311,19 @@ function TimelineEventCard({
     >
       {/* Category color bar */}
       <div
-        className={`absolute left-0 top-0 bottom-0 w-1 ${info.bgColor.replace('bg-', 'bg-').replace('-50', '-500')}`}
+        className={`absolute bottom-0 left-0 top-0 w-1 ${info.bgColor.replace('bg-', 'bg-').replace('-50', '-500')}`}
       />
 
       {/* Today marker */}
       {isToday && (
-        <div className="absolute right-0 top-0 bg-primary-500 text-white text-xs px-2 py-0.5 rounded-bl">
+        <div className="absolute right-0 top-0 rounded-bl bg-primary-500 px-2 py-0.5 text-xs text-white">
           Heute
         </div>
       )}
 
       {/* Active period marker */}
       {isActive && (
-        <div className="absolute right-0 top-0 bg-primary-500 text-white text-xs px-2 py-0.5 rounded-bl">
+        <div className="absolute right-0 top-0 rounded-bl bg-primary-500 px-2 py-0.5 text-xs text-white">
           Aktuell
         </div>
       )}
@@ -326,18 +331,16 @@ function TimelineEventCard({
       <div className="pl-4">
         {/* Header */}
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <div className="flex-1 min-w-0">
+          <div className="min-w-0 flex-1">
             <h3 className="font-medium text-gray-900">{event.title}</h3>
             <div className="mt-1 flex flex-wrap items-center gap-2 text-sm">
-              <span className={`inline-flex items-center rounded px-1.5 py-0.5 ${info.bgColor} ${info.color} text-xs font-medium`}>
+              <span
+                className={`inline-flex items-center rounded px-1.5 py-0.5 ${info.bgColor} ${info.color} text-xs font-medium`}
+              >
                 {info.label}
               </span>
-              {getParentLabel() && (
-                <span className="text-gray-500">• {getParentLabel()}</span>
-              )}
-              {event.isPeriod && (
-                <span className="text-gray-500">• Zeitraum</span>
-              )}
+              {getParentLabel() && <span className="text-gray-500">• {getParentLabel()}</span>}
+              {event.isPeriod && <span className="text-gray-500">• Zeitraum</span>}
             </div>
           </div>
           <div className="text-right">

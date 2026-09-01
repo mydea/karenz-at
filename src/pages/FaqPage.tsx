@@ -69,7 +69,6 @@ export default function FaqPage() {
     return items;
   }, [searchQuery, selectedCategory]);
 
-
   // Handle clicking on a related question
   const handleRelatedClick = (id: string) => {
     setSearchQuery('');
@@ -161,12 +160,8 @@ export default function FaqPage() {
             <div>
               {selectedCategory && (
                 <div className="mb-4 flex items-center gap-2 text-sm text-gray-500">
-                  <span>
-                    {FAQ_CATEGORIES.find((c) => c.id === selectedCategory)?.icon}
-                  </span>
-                  <span>
-                    {FAQ_CATEGORIES.find((c) => c.id === selectedCategory)?.label}
-                  </span>
+                  <span>{FAQ_CATEGORIES.find((c) => c.id === selectedCategory)?.icon}</span>
+                  <span>{FAQ_CATEGORIES.find((c) => c.id === selectedCategory)?.label}</span>
                   <span>·</span>
                   <span>{filteredItems.length} Fragen</span>
                 </div>
@@ -232,8 +227,7 @@ export default function FaqPage() {
       <div className="rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 p-6 text-center">
         <h3 className="font-semibold text-gray-900">Ihre Frage nicht gefunden?</h3>
         <p className="mt-2 text-sm text-gray-600">
-          Für individuelle Beratung wenden Sie sich an Ihre örtliche Arbeiterkammer oder die
-          ÖGK.
+          Für individuelle Beratung wenden Sie sich an Ihre örtliche Arbeiterkammer oder die ÖGK.
         </p>
         <div className="mt-4 flex flex-wrap justify-center gap-3">
           <a

@@ -31,7 +31,10 @@ export function ModelSelector({
 
     // Linear interpolation between min and max rates
     const ratio = (days - minDays) / (maxDays - minDays);
-    return FLAT_RATE_CONFIG.dailyRateMax - ratio * (FLAT_RATE_CONFIG.dailyRateMax - FLAT_RATE_CONFIG.dailyRateMin);
+    return (
+      FLAT_RATE_CONFIG.dailyRateMax -
+      ratio * (FLAT_RATE_CONFIG.dailyRateMax - FLAT_RATE_CONFIG.dailyRateMin)
+    );
   };
 
   // Get duration bounds based on whether both parents are involved
@@ -77,7 +80,8 @@ export function ModelSelector({
           {
             value: 'flatRate' as AllowanceType,
             label: 'Pauschales KBG (Konto)',
-            description: 'Flexible Bezugsdauer, fester Gesamtbetrag (~€15.000). Keine Beschäftigungsvoraussetzung.',
+            description:
+              'Flexible Bezugsdauer, fester Gesamtbetrag (~€15.000). Keine Beschäftigungsvoraussetzung.',
           },
           {
             value: 'incomeBased' as AllowanceType,
@@ -101,7 +105,7 @@ export function ModelSelector({
       {model.type === 'flatRate' && (
         <div className="space-y-4 rounded-lg border border-gray-200 bg-gray-50 p-4">
           <h4 className="font-medium text-gray-900">Bezugsdauer wählen</h4>
-          
+
           <Slider
             value={currentDuration}
             onChange={handleDurationChange}
@@ -114,9 +118,7 @@ export function ModelSelector({
           <div className="grid grid-cols-2 gap-4 pt-2">
             <div className="rounded-lg bg-white p-3 text-center shadow-sm">
               <p className="text-sm text-gray-500">Tagessatz</p>
-              <p className="text-xl font-semibold text-primary-600">
-                €{dailyRate.toFixed(2)}
-              </p>
+              <p className="text-xl font-semibold text-primary-600">€{dailyRate.toFixed(2)}</p>
             </div>
             <div className="rounded-lg bg-white p-3 text-center shadow-sm">
               <p className="text-sm text-gray-500">Gesamtbetrag</p>
@@ -136,13 +138,13 @@ export function ModelSelector({
       {model.type === 'incomeBased' && (
         <div className="space-y-3 rounded-lg border border-gray-200 bg-gray-50 p-4">
           <h4 className="font-medium text-gray-900">Einkommensabhängiges Modell</h4>
-          
+
           <ul className="space-y-2 text-sm text-gray-600">
             <li className="flex items-start gap-2">
               <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary-500" />
               <span>
-                Maximale Bezugsdauer: {isBothParents ? '426' : '365'} Tage
-                ({isBothParents ? '~14' : '~12'} Monate)
+                Maximale Bezugsdauer: {isBothParents ? '426' : '365'} Tage (
+                {isBothParents ? '~14' : '~12'} Monate)
               </span>
             </li>
             <li className="flex items-start gap-2">
@@ -154,7 +156,8 @@ export function ModelSelector({
             <li className="flex items-start gap-2">
               <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary-500" />
               <span>
-                Zuverdienst max. €{INCOME_BASED_CONFIG.additionalIncomeLimit.toLocaleString('de-AT')}/Jahr
+                Zuverdienst max. €
+                {INCOME_BASED_CONFIG.additionalIncomeLimit.toLocaleString('de-AT')}/Jahr
               </span>
             </li>
           </ul>

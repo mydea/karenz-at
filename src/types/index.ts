@@ -41,11 +41,7 @@ export interface ChildcareAllowanceModel {
  * - marginallyEmployed: Geringfügig with self-insurance, Wochengeld = fixed minimum
  * - notEmployed: No employment/benefits, NO Wochengeld entitlement
  */
-export type EmploymentStatus =
-  | 'employed'
-  | 'unemployed'
-  | 'marginallyEmployed'
-  | 'notEmployed';
+export type EmploymentStatus = 'employed' | 'unemployed' | 'marginallyEmployed' | 'notEmployed';
 
 // === Parent Data ===
 

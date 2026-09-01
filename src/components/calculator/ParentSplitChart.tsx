@@ -35,9 +35,7 @@ export function ParentSplitChart({
   if (totalDays === 0) {
     return (
       <div className="flex h-32 items-center justify-center rounded-lg border border-dashed border-gray-300 bg-gray-50">
-        <p className="text-gray-500">
-          Keine Bezugsblöcke definiert
-        </p>
+        <p className="text-gray-500">Keine Bezugsblöcke definiert</p>
       </div>
     );
   }
@@ -97,7 +95,9 @@ export function ParentSplitChart({
             </div>
             <div className="flex justify-between">
               <span className="text-blue-700">Monate</span>
-              <span className="font-semibold text-blue-900">~{Math.round(parent1Days / 30)} Mo.</span>
+              <span className="font-semibold text-blue-900">
+                ~{Math.round(parent1Days / 30)} Mo.
+              </span>
             </div>
             <div className="flex justify-between border-t border-blue-200 pt-2">
               <span className="font-medium text-blue-700">KBG Betrag</span>
@@ -107,14 +107,18 @@ export function ParentSplitChart({
         </div>
 
         {/* Parent 2 */}
-        <div className={`rounded-lg border-2 p-4 ${
-          parent2Days > 0 
-            ? 'border-purple-200 bg-purple-50' 
-            : 'border-gray-200 bg-gray-50'
-        }`}>
+        <div
+          className={`rounded-lg border-2 p-4 ${
+            parent2Days > 0 ? 'border-purple-200 bg-purple-50' : 'border-gray-200 bg-gray-50'
+          }`}
+        >
           <div className="mb-3 flex items-center gap-2">
-            <div className={`h-3 w-3 rounded ${parent2Days > 0 ? 'bg-purple-500' : 'bg-gray-400'}`} />
-            <span className={`font-medium ${parent2Days > 0 ? 'text-purple-900' : 'text-gray-600'}`}>
+            <div
+              className={`h-3 w-3 rounded ${parent2Days > 0 ? 'bg-purple-500' : 'bg-gray-400'}`}
+            />
+            <span
+              className={`font-medium ${parent2Days > 0 ? 'text-purple-900' : 'text-gray-600'}`}
+            >
               {parent2Name}
             </span>
           </div>
@@ -126,7 +130,9 @@ export function ParentSplitChart({
               </div>
               <div className="flex justify-between">
                 <span className="text-purple-700">Monate</span>
-                <span className="font-semibold text-purple-900">~{Math.round(parent2Days / 30)} Mo.</span>
+                <span className="font-semibold text-purple-900">
+                  ~{Math.round(parent2Days / 30)} Mo.
+                </span>
               </div>
               <div className="flex justify-between border-t border-purple-200 pt-2">
                 <span className="font-medium text-purple-700">KBG Betrag</span>
@@ -135,24 +141,36 @@ export function ParentSplitChart({
             </div>
           ) : (
             <p className="text-sm text-gray-500">
-              Kein Bezug geplant. Fügen Sie Bezugsblöcke für den zweiten Elternteil hinzu,
-              um den Partnerschaftsbonus zu erhalten.
+              Kein Bezug geplant. Fügen Sie Bezugsblöcke für den zweiten Elternteil hinzu, um den
+              Partnerschaftsbonus zu erhalten.
             </p>
           )}
         </div>
       </div>
 
       {/* Partnership Bonus Indicator */}
-      <div className={`rounded-lg p-4 text-center ${
-        partnershipBonusEligible 
-          ? 'bg-primary-50 border border-primary-200' 
-          : 'bg-gray-50 border border-gray-200'
-      }`}>
+      <div
+        className={`rounded-lg p-4 text-center ${
+          partnershipBonusEligible
+            ? 'border border-primary-200 bg-primary-50'
+            : 'border border-gray-200 bg-gray-50'
+        }`}
+      >
         <div className="flex items-center justify-center gap-2">
           {partnershipBonusEligible ? (
             <>
-              <svg className="h-5 w-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <svg
+                className="h-5 w-5 text-primary-600"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
               </svg>
               <span className="font-medium text-primary-800">
                 Partnerschaftsbonus: €1.000 (€500 pro Elternteil)
@@ -160,8 +178,18 @@ export function ParentSplitChart({
             </>
           ) : (
             <>
-              <svg className="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <svg
+                className="h-5 w-5 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
               </svg>
               <span className="text-gray-600">
                 Partnerschaftsbonus: Beide Elternteile müssen je 124 Tage beziehen

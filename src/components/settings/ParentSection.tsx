@@ -12,30 +12,38 @@ interface ParentSectionProps {
   isMother?: boolean;
 }
 
-const EMPLOYMENT_STATUS_OPTIONS: { value: EmploymentStatus; label: string; description: string }[] = [
-  {
-    value: 'employed',
-    label: 'Angestellt',
-    description: 'Wochengeld basiert auf Ihrem Nettoeinkommen',
-  },
-  {
-    value: 'unemployed',
-    label: 'Arbeitslosengeld/Notstandshilfe',
-    description: 'Wochengeld = 180% des Arbeitslosengeldes',
-  },
-  {
-    value: 'marginallyEmployed',
-    label: 'Geringfügig beschäftigt (mit Selbstversicherung)',
-    description: `Mindestwochengeld €${WOCHENGELD_CONFIG.minimumDailyRate}/Tag`,
-  },
-  {
-    value: 'notEmployed',
-    label: 'Nicht erwerbstätig / Hausfrau',
-    description: 'Kein Anspruch auf Wochengeld',
-  },
-];
+const EMPLOYMENT_STATUS_OPTIONS: { value: EmploymentStatus; label: string; description: string }[] =
+  [
+    {
+      value: 'employed',
+      label: 'Angestellt',
+      description: 'Wochengeld basiert auf Ihrem Nettoeinkommen',
+    },
+    {
+      value: 'unemployed',
+      label: 'Arbeitslosengeld/Notstandshilfe',
+      description: 'Wochengeld = 180% des Arbeitslosengeldes',
+    },
+    {
+      value: 'marginallyEmployed',
+      label: 'Geringfügig beschäftigt (mit Selbstversicherung)',
+      description: `Mindestwochengeld €${WOCHENGELD_CONFIG.minimumDailyRate}/Tag`,
+    },
+    {
+      value: 'notEmployed',
+      label: 'Nicht erwerbstätig / Hausfrau',
+      description: 'Kein Anspruch auf Wochengeld',
+    },
+  ];
 
-export function ParentSection({ label, data, onChange, dueDate, errors = {}, isMother = false }: ParentSectionProps) {
+export function ParentSection({
+  label,
+  data,
+  onChange,
+  dueDate,
+  errors = {},
+  isMother = false,
+}: ParentSectionProps) {
   const cutoffDate = dueDate ? subtractDays(dueDate, 182) : null;
   const mutterschutzStart = dueDate
     ? subtractWeeks(dueDate, MUTTERSCHUTZ_CONFIG.weeksBeforeBirth)
@@ -98,14 +106,25 @@ export function ParentSection({ label, data, onChange, dueDate, errors = {}, isM
       {isMother && employmentStatus === 'notEmployed' && (
         <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
           <div className="flex items-start gap-3">
-            <svg className="h-5 w-5 flex-shrink-0 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            <svg
+              className="h-5 w-5 flex-shrink-0 text-amber-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+              />
             </svg>
             <div>
               <p className="font-medium text-amber-800">Kein Wochengeld-Anspruch</p>
               <p className="mt-1 text-sm text-amber-700">
-                Ohne Erwerbstätigkeit oder Arbeitslosengeld-Bezug besteht kein Anspruch auf Wochengeld. 
-                Das Kinderbetreuungsgeld (pauschal) können Sie trotzdem ab der Geburt beziehen.
+                Ohne Erwerbstätigkeit oder Arbeitslosengeld-Bezug besteht kein Anspruch auf
+                Wochengeld. Das Kinderbetreuungsgeld (pauschal) können Sie trotzdem ab der Geburt
+                beziehen.
               </p>
             </div>
           </div>
@@ -115,7 +134,11 @@ export function ParentSection({ label, data, onChange, dueDate, errors = {}, isM
       {/* Monthly Net Income - only for employed */}
       {showIncomeField && (
         <FormField
-          label={isMother ? 'Durchschnittliches monatliches Nettoeinkommen' : 'Monatliches Nettoeinkommen'}
+          label={
+            isMother
+              ? 'Durchschnittliches monatliches Nettoeinkommen'
+              : 'Monatliches Nettoeinkommen'
+          }
           hint={
             isMother && mutterschutzStart
               ? `Durchschnitt der 3 Monate vor Mutterschutzbeginn (vor ${formatDateGerman(mutterschutzStart)})`
@@ -146,7 +169,9 @@ export function ParentSection({ label, data, onChange, dueDate, errors = {}, isM
           />
           {data.dailyUnemploymentBenefit && data.dailyUnemploymentBenefit > 0 && (
             <p className="mt-1 text-sm text-blue-600">
-              → Wochengeld: ca. €{(data.dailyUnemploymentBenefit * WOCHENGELD_CONFIG.unemployedMultiplier).toFixed(2)}/Tag
+              → Wochengeld: ca. €
+              {(data.dailyUnemploymentBenefit * WOCHENGELD_CONFIG.unemployedMultiplier).toFixed(2)}
+              /Tag
             </p>
           )}
         </FormField>
@@ -156,8 +181,8 @@ export function ParentSection({ label, data, onChange, dueDate, errors = {}, isM
       {isMother && employmentStatus === 'marginallyEmployed' && (
         <div className="rounded-lg border border-blue-200 bg-blue-50 p-4">
           <p className="text-sm text-blue-800">
-            <strong>Mindestwochengeld:</strong> €{WOCHENGELD_CONFIG.minimumDailyRate}/Tag 
-            (ca. €{(WOCHENGELD_CONFIG.minimumDailyRate * 30).toFixed(0)}/Monat)
+            <strong>Mindestwochengeld:</strong> €{WOCHENGELD_CONFIG.minimumDailyRate}/Tag (ca. €
+            {(WOCHENGELD_CONFIG.minimumDailyRate * 30).toFixed(0)}/Monat)
           </p>
           <p className="mt-1 text-sm text-blue-700">
             Voraussetzung: Selbstversicherung in der Kranken- und Pensionsversicherung
@@ -178,7 +203,8 @@ export function ParentSection({ label, data, onChange, dueDate, errors = {}, isM
           </p>
           {cutoffDate && (
             <p className="mt-1 text-sm text-blue-600">
-              → Beschäftigung muss spätestens am <strong>{formatDateGerman(cutoffDate)}</strong> begonnen haben
+              → Beschäftigung muss spätestens am <strong>{formatDateGerman(cutoffDate)}</strong>{' '}
+              begonnen haben
             </p>
           )}
         </div>

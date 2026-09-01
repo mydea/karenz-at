@@ -1,11 +1,12 @@
 import { useState, useRef, useEffect } from 'react';
-import type { DistributionBlock, ChildcareAllowanceModel, BirthCondition, ParentData } from '@/types';
+import type {
+  DistributionBlock,
+  ChildcareAllowanceModel,
+  BirthCondition,
+  ParentData,
+} from '@/types';
 import { FLAT_RATE_CONFIG, INCOME_BASED_CONFIG, MUTTERSCHUTZ_CONFIG } from '@/data/constants';
-import {
-  addDays,
-  daysBetween,
-  formatDateGerman,
-} from '@/utils/dates';
+import { addDays, daysBetween, formatDateGerman } from '@/utils/dates';
 import { calculateMutterschutz, hasWochengeldEntitlement } from '@/utils/calculations';
 import { DateInput } from '@/components/ui/DateInput';
 
@@ -65,7 +66,7 @@ function DurationInput({
       onKeyDown={handleKeyDown}
       min={min}
       max={max}
-      className="w-24 leading-[1.75em] rounded-lg border border-gray-300 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+      className="w-24 rounded-lg border border-gray-300 px-3 py-2 leading-[1.75em] focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
     />
   );
 }
@@ -104,7 +105,9 @@ export function DistributionPlanBuilder({
 
   // KBG starts the day after Mutterschutz ends (with Wochengeld) or on birth date (without)
   const startDate = motherHasWochengeld
-    ? (mutterschutz.endDate ? addDays(mutterschutz.endDate, 1) : null)
+    ? mutterschutz.endDate
+      ? addDays(mutterschutz.endDate, 1)
+      : null
     : dueDate;
 
   // Refs to access current values without triggering effect reruns
@@ -328,7 +331,9 @@ export function DistributionPlanBuilder({
   return (
     <div className="card space-y-6">
       <div>
-        <h3 className="text-lg font-semibold text-gray-900">Kinderbetreuungsgeld Bezugsverteilung</h3>
+        <h3 className="text-lg font-semibold text-gray-900">
+          Kinderbetreuungsgeld Bezugsverteilung
+        </h3>
         <p className="mt-1 text-sm text-gray-500">
           Planen Sie, wann und wie lange jeder Elternteil Kinderbetreuungsgeld (KBG) beziehen soll.
           Sie können bis zu {FLAT_RATE_CONFIG.maxBlocks} Bezugsblöcke anlegen und flexibel zwischen
@@ -418,16 +423,14 @@ export function DistributionPlanBuilder({
             <div>
               <h4 className="font-medium text-red-800">Zu viele Tage geplant</h4>
               <p className="mt-1 text-sm text-red-700">
-                Sie haben {Math.abs(remainingDays)} Tage mehr geplant als für das Kinderbetreuungsgeld
-                verfügbar sind. Bitte reduzieren Sie die Dauer der Bezugsblöcke.
+                Sie haben {Math.abs(remainingDays)} Tage mehr geplant als für das
+                Kinderbetreuungsgeld verfügbar sind. Bitte reduzieren Sie die Dauer der
+                Bezugsblöcke.
               </p>
               <p className="mt-2 text-sm text-red-600">
                 <strong>Hinweis:</strong> Karenz kann länger dauern als der KBG-Bezug – Sie erhalten
                 dann aber kein Kinderbetreuungsgeld mehr.{' '}
-                <a
-                  href="/faq#karenz-dauer"
-                  className="underline hover:text-red-800"
-                >
+                <a href="/faq#karenz-dauer" className="underline hover:text-red-800">
                   Mehr erfahren
                 </a>
               </p>
@@ -489,11 +492,13 @@ export function DistributionPlanBuilder({
                   const overlapOrGap = prevBlock ? calculateOverlapOrGap(prevBlock, block) : 0;
                   const overlapDays = overlapOrGap > 0 ? overlapOrGap : 0;
                   const nonOverlapDays = block.durationDays - overlapDays;
-                  
+
                   // Colors for stripes
-                  const prevColor = prevBlock?.parent === 'parent1' ? 'rgb(99 102 241)' : 'rgb(59 130 246)'; // primary-500 / blue-500
-                  const currentColor = block.parent === 'parent1' ? 'rgb(99 102 241)' : 'rgb(59 130 246)';
-                  
+                  const prevColor =
+                    prevBlock?.parent === 'parent1' ? 'rgb(99 102 241)' : 'rgb(59 130 246)'; // primary-500 / blue-500
+                  const currentColor =
+                    block.parent === 'parent1' ? 'rgb(99 102 241)' : 'rgb(59 130 246)';
+
                   return (
                     <div
                       key={index}
@@ -526,8 +531,12 @@ export function DistributionPlanBuilder({
                       <div
                         className={`absolute top-0 h-full ${getParentColor(block.parent)}`}
                         style={{
-                          left: overlapDays > 0 ? `${(overlapDays / block.durationDays) * 100}%` : '0',
-                          width: overlapDays > 0 ? `${(nonOverlapDays / block.durationDays) * 100}%` : '100%',
+                          left:
+                            overlapDays > 0 ? `${(overlapDays / block.durationDays) * 100}%` : '0',
+                          width:
+                            overlapDays > 0
+                              ? `${(nonOverlapDays / block.durationDays) * 100}%`
+                              : '100%',
                         }}
                       />
                       {/* Label */}
@@ -569,7 +578,8 @@ export function DistributionPlanBuilder({
               {parent1Label}: {parent1Days}d
               {motherHasWochengeld && (
                 <span className="text-gray-500">
-                  {' '}({parent1DaysAfterBirth}d nach Geburt, {parent1TotalDays}d gesamt)
+                  {' '}
+                  ({parent1DaysAfterBirth}d nach Geburt, {parent1TotalDays}d gesamt)
                 </span>
               )}
             </span>
@@ -720,10 +730,24 @@ export function DistributionPlanBuilder({
                           }
                         }}
                         className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-primary-300 bg-primary-50 px-3 py-1.5 text-sm text-primary-700 hover:bg-primary-100"
-                        title={remainingDays > 0 ? `Noch ${remainingDays} Tage verfügbar` : `${Math.abs(remainingDays)} Tage zu viel geplant`}
+                        title={
+                          remainingDays > 0
+                            ? `Noch ${remainingDays} Tage verfügbar`
+                            : `${Math.abs(remainingDays)} Tage zu viel geplant`
+                        }
                       >
-                        <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        <svg
+                          className="h-4 w-4"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M13 7l5 5m0 0l-5 5m5-5H6"
+                          />
                         </svg>
                         Bis zum Ende
                       </button>
