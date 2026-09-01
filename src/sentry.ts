@@ -40,8 +40,7 @@ export function initSentry(): void {
         blockAllMedia: true,
       }),
     ],
-    // Performance tracing: capture 100% of transactions in dev, 10% in prod.
-    tracesSampleRate: import.meta.env.PROD ? 0.1 : 1.0,
+    tracesSampleRate: 1,
     // Session Replay: record 10% of all sessions, and 100% of sessions with an error.
     replaysSessionSampleRate: 0.1,
     replaysOnErrorSampleRate: 1.0,
