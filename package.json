@@ -25,6 +25,7 @@
     "pnpm": "10.29.3"
   },
   "dependencies": {
+    "@sentry/react": "^11.0.0-alpha.1",
     "date-fns": "^4.1.0",
     "react": "^19.0.0",
     "react-calendar": "^6.0.0",
