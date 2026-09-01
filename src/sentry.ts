@@ -1,4 +1,11 @@
+import { useEffect } from 'react';
 import * as Sentry from '@sentry/react';
+import {
+  createRoutesFromChildren,
+  matchRoutes,
+  useLocation,
+  useNavigationType,
+} from 'react-router-dom';
 
 /**
  * Initializes Sentry error monitoring, performance tracing and session replay.
@@ -18,7 +25,13 @@ export function initSentry(): void {
     dsn,
     environment: import.meta.env.MODE,
     integrations: [
-      Sentry.browserTracingIntegration(),
+      Sentry.reactRouterV6BrowserTracingIntegration({
+        useEffect,
+        useLocation,
+        useNavigationType,
+        createRoutesFromChildren,
+        matchRoutes,
+      }),
       Sentry.replayIntegration({
         // Mask text/inputs by default to avoid leaking user data (salaries,
         // due dates etc. entered on this site).

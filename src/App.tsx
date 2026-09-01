@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
+import * as Sentry from '@sentry/react';
 import Layout from './components/Layout';
 import HomePage from './pages/HomePage';
 import SettingsPage from './pages/SettingsPage';
@@ -17,11 +18,13 @@ function ScrollToTop() {
   return null;
 }
 
+const SentryRoutes = Sentry.withSentryReactRouterV6Routing(Routes);
+
 function App() {
   return (
     <>
       <ScrollToTop />
-      <Routes>
+      <SentryRoutes>
         <Route path="/" element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="einstellungen" element={<SettingsPage />} />
@@ -29,7 +32,7 @@ function App() {
           <Route path="rechner" element={<CalculatorPage />} />
           <Route path="faq" element={<FaqPage />} />
         </Route>
-      </Routes>
+      </SentryRoutes>
     </>
   );
 }
