@@ -25,7 +25,7 @@ export function initSentry(): void {
     dsn,
     environment: import.meta.env.MODE,
     integrations: [
-      Sentry.reactRouterV6BrowserTracingIntegration({
+      Sentry.reactRouterBrowserTracingIntegration({
         useEffect,
         useLocation,
         useNavigationType,

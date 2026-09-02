@@ -18,7 +18,7 @@ function ScrollToTop() {
   return null;
 }
 
-const SentryRoutes = Sentry.withSentryReactRouterV6Routing(Routes);
+const SentryRoutes = Sentry.wrapReactRouterRouting(Routes);
 
 function App() {
   return (
