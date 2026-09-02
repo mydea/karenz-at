@@ -1,12 +1,12 @@
+// Must be first: initializes Sentry before App.tsx is evaluated, so the
+// react-router wrapper is instrumented (see instrument.ts for the full why).
+import './instrument';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import * as Sentry from '@sentry/react';
 import App from './App';
-import { initSentry } from './sentry';
 import './index.css';
-
-initSentry();
 
 const fallback = (
   <div className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
