@@ -5,3 +5,4 @@ export { Toggle } from './Toggle';
 export { RadioGroup } from './RadioGroup';
 export { CheckboxGroup } from './CheckboxGroup';
 export { Slider } from './Slider';
+export { SegmentedControl } from './SegmentedControl';

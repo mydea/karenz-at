@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 
 /**
  * Custom hook for persisting state in localStorage.
@@ -29,14 +29,18 @@ export function useLocalStorage<T>(
   }, [key, initialValue]);
 
   const [storedValue, setStoredValue] = useState<T>(readValue);
+  // Latest value, so that several updates in a row (e.g. from effects) build on each other
+  const latestValueRef = useRef<T>(storedValue);
+  latestValueRef.current = storedValue;
 
   // Update localStorage when state changes
   const setValue = useCallback(
     (value: T | ((prev: T) => T)) => {
       try {
         // Allow value to be a function for same API as useState
-        const valueToStore = value instanceof Function ? value(storedValue) : value;
+        const valueToStore = value instanceof Function ? value(latestValueRef.current) : value;
 
+        latestValueRef.current = valueToStore;
         setStoredValue(valueToStore);
 
         if (typeof window !== 'undefined') {
@@ -54,7 +58,7 @@ export function useLocalStorage<T>(
         console.warn(`Error setting localStorage key "${key}":`, error);
       }
     },
-    [key, storedValue]
+    [key]
   );
 
   // Remove value from localStorage

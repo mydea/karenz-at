@@ -2,12 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useUserData } from '@/hooks/useUserData';
 import { FormField, DateInput } from '@/components/ui';
-import {
-  ParentSection,
-  ModelSelector,
-  BirthConditionsSelector,
-  DistributionPlanBuilder,
-} from '@/components/settings';
+import { ParentSection, BirthConditionsSelector } from '@/components/settings';
 import { validateUserData } from '@/utils/validation';
 import { formatDateGerman } from '@/utils/dates';
 
@@ -17,11 +12,8 @@ export default function SettingsPage() {
     updateDueDate,
     updateParent1,
     updateParent2,
-    updateSelectedModel,
-    updateDistributionPlan,
     updateBirthConditions,
     resetData,
-    isBothParents,
   } = useUserData();
 
   const [showResetConfirm, setShowResetConfirm] = useState(false);
@@ -140,30 +132,6 @@ export default function SettingsPage() {
       {/* Birth conditions */}
       <BirthConditionsSelector values={userData.birthConditions} onChange={updateBirthConditions} />
 
-      {/* Model selector */}
-      <ModelSelector
-        model={userData.selectedModel}
-        onChange={updateSelectedModel}
-        parent1={userData.parent1}
-        parent2={userData.parent2}
-        isBothParents={isBothParents}
-      />
-
-      {/* Distribution plan builder */}
-      {userData.dueDate && (
-        <DistributionPlanBuilder
-          blocks={userData.distributionPlan}
-          onChange={updateDistributionPlan}
-          model={userData.selectedModel}
-          dueDate={userData.dueDate}
-          birthConditions={userData.birthConditions}
-          isBothParents={isBothParents}
-          parent1Name={userData.parent1.name}
-          parent2Name={userData.parent2.name}
-          parent1Data={userData.parent1}
-        />
-      )}
-
       {/* Validation summary */}
       {errors.length > 0 && (
         <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
@@ -182,8 +150,8 @@ export default function SettingsPage() {
         </div>
       )}
 
-      {/* Success state with next steps */}
-      {errors.length === 0 && userData.dueDate && (
+      {/* Next step: Karenz planner */}
+      {errors.length === 0 && userData.dueDate ? (
         <div className="rounded-lg border border-primary-200 bg-primary-50 p-5">
           <div className="flex items-center gap-2">
             <svg
@@ -201,78 +169,25 @@ export default function SettingsPage() {
             </svg>
             <p className="font-medium text-primary-900">Alle erforderlichen Daten eingegeben</p>
           </div>
-
-          <p className="mt-3 text-sm text-primary-800">
-            Ihre Planung ist fertig! Entdecken Sie jetzt die nächsten Schritte:
+          <p className="mt-2 text-sm text-primary-800">
+            Im nächsten Schritt legen Sie fest, bis wann Sie in Karenz gehen und wie Sie die Zeit
+            zwischen den Eltern aufteilen.
           </p>
-
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <Link
-              to="/zeitplan"
-              className="flex items-start gap-3 rounded-lg border border-primary-300 bg-white p-4 transition-shadow hover:shadow-md"
-            >
-              <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-primary-100 text-primary-600">
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                  />
-                </svg>
-              </div>
-              <div className="flex-1">
-                <p className="flex items-center gap-1 font-medium text-gray-900">
-                  Zum Zeitplan
-                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5l7 7-7 7"
-                    />
-                  </svg>
-                </p>
-                <p className="mt-1 text-sm text-gray-600">
-                  Alle wichtigen Termine und Fristen auf einen Blick – von Mutterschutz bis
-                  Karenzende.
-                </p>
-              </div>
-            </Link>
-
-            <Link
-              to="/rechner"
-              className="flex items-start gap-3 rounded-lg border border-primary-300 bg-white p-4 transition-shadow hover:shadow-md"
-            >
-              <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-primary-100 text-primary-600">
-                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"
-                  />
-                </svg>
-              </div>
-              <div className="flex-1">
-                <p className="flex items-center gap-1 font-medium text-gray-900">
-                  Zum Rechner
-                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5l7 7-7 7"
-                    />
-                  </svg>
-                </p>
-                <p className="mt-1 text-sm text-gray-600">
-                  Berechnen Sie Ihr Wochengeld und Kinderbetreuungsgeld mit detaillierter
-                  Monatsübersicht.
-                </p>
-              </div>
-            </Link>
-          </div>
+          <Link to="/plan" className="btn-primary mt-4 inline-flex items-center gap-1">
+            Weiter zur Karenzplanung
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </Link>
+        </div>
+      ) : (
+        <div className="flex justify-end">
+          <Link to="/plan" className="btn-secondary inline-flex items-center gap-1">
+            Weiter zur Karenzplanung
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </Link>
         </div>
       )}
 

@@ -68,6 +68,26 @@ export interface DistributionBlock {
   durationDays: number;
 }
 
+// === Karenz Plan (entered on the planner page) ===
+
+export type ParentKey = 'parent1' | 'parent2';
+
+export interface KarenzSwitch {
+  /** YYYY-MM-DD – first day the next parent is in Karenz */
+  date: string;
+  /** Days both parents are in Karenz at the same time (only allowed at the first switch, 1–31) */
+  overlapDays?: number;
+}
+
+export interface KarenzPlan {
+  /** YYYY-MM-DD – last day of Karenz (the day before returning to work) */
+  endDate: string;
+  /** Parent taking the first Karenz part (after Mutterschutz) */
+  firstParent: ParentKey;
+  /** 0–2 switches between the parents */
+  switches: KarenzSwitch[];
+}
+
 // === Main User Data ===
 
 export interface UserData {
@@ -76,7 +96,13 @@ export interface UserData {
   parent1: ParentData;
   parent2: ParentData;
   selectedModel: ChildcareAllowanceModel;
-  /** Planned distribution between parents */
+  /** Karenz plan entered on the planner page */
+  karenzPlan?: KarenzPlan;
+  /**
+   * KBG blocks derived from the Karenz plan (see utils/plan.ts).
+   * Not entered directly; older stored data may still contain manually entered blocks,
+   * which are migrated into a karenzPlan.
+   */
   distributionPlan: DistributionBlock[];
   /** Multi-select, affects Mutterschutz & benefits */
   birthConditions: BirthCondition[];

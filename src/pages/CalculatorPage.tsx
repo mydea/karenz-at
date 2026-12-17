@@ -206,16 +206,16 @@ export default function CalculatorPage() {
                 </svg>
               </div>
               <div>
-                <h3 className="font-medium text-amber-800">Bezugsplan erforderlich</h3>
+                <h3 className="font-medium text-amber-800">Karenzplan erforderlich</h3>
                 <p className="mt-1 text-sm text-amber-700">
-                  Erstellen Sie in den Einstellungen einen Bezugsplan, um die detaillierte
-                  Berechnung und monatliche Aufschlüsselung zu sehen.
+                  Planen Sie Ihre Karenz, um die detaillierte Berechnung und monatliche
+                  Aufschlüsselung zu sehen.
                 </p>
                 <Link
-                  to="/einstellungen"
+                  to="/plan"
                   className="mt-3 inline-flex items-center text-sm font-medium text-amber-800 hover:text-amber-900"
                 >
-                  Bezugsplan erstellen
+                  Karenz planen
                   <svg
                     className="ml-1 h-4 w-4"
                     fill="none"

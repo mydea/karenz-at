@@ -53,7 +53,7 @@ export default function HomePage() {
       </section>
 
       {/* Features Grid */}
-      <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <FeatureCard
           title="Einstellungen"
           description="Geben Sie Ihre persönlichen Daten ein: Geburtstermin, Einkommen und mehr."
@@ -64,6 +64,19 @@ export default function HomePage() {
               strokeLinejoin="round"
               strokeWidth={2}
               d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+            />
+          }
+        />
+        <FeatureCard
+          title="Karenzplan"
+          description="Teilen Sie die Karenz zwischen den Eltern auf und sehen Sie, was bezahlt ist."
+          linkTo="/plan"
+          icon={
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M8 7h12M8 12h12M8 17h12M4 7h.01M4 12h.01M4 17h.01"
             />
           }
         />

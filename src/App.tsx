@@ -4,6 +4,7 @@ import * as Sentry from '@sentry/react';
 import Layout from './components/Layout';
 import HomePage from './pages/HomePage';
 import SettingsPage from './pages/SettingsPage';
+import PlanPage from './pages/PlanPage';
 import TimelinePage from './pages/TimelinePage';
 import CalculatorPage from './pages/CalculatorPage';
 import FaqPage from './pages/FaqPage';
@@ -28,6 +29,7 @@ function App() {
         <Route path="/" element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="einstellungen" element={<SettingsPage />} />
+          <Route path="plan" element={<PlanPage />} />
           <Route path="zeitplan" element={<TimelinePage />} />
           <Route path="rechner" element={<CalculatorPage />} />
           <Route path="faq" element={<FaqPage />} />

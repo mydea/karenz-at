@@ -47,7 +47,7 @@ export function ParentSplitChart({
         <div className="flex h-12 overflow-hidden rounded-lg">
           {parent1Percent > 0 && (
             <div
-              className="flex items-center justify-center bg-blue-500 text-white transition-all"
+              className="flex items-center justify-center bg-blue-600 text-white transition-all"
               style={{ width: `${parent1Percent}%` }}
             >
               {parent1Percent >= 15 && (
@@ -57,7 +57,7 @@ export function ParentSplitChart({
           )}
           {parent2Percent > 0 && (
             <div
-              className="flex items-center justify-center bg-purple-500 text-white transition-all"
+              className="flex items-center justify-center bg-orange-700 text-white transition-all"
               style={{ width: `${parent2Percent}%` }}
             >
               {parent2Percent >= 15 && (
@@ -70,11 +70,11 @@ export function ParentSplitChart({
         {/* Legend */}
         <div className="flex justify-center gap-6 text-sm">
           <div className="flex items-center gap-2">
-            <div className="h-3 w-3 rounded bg-blue-500" />
+            <div className="h-3 w-3 rounded bg-blue-600" />
             <span className="text-gray-600">{parent1Name}</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="h-3 w-3 rounded bg-purple-500" />
+            <div className="h-3 w-3 rounded bg-orange-700" />
             <span className="text-gray-600">{parent2Name}</span>
           </div>
         </div>
@@ -85,7 +85,7 @@ export function ParentSplitChart({
         {/* Parent 1 */}
         <div className="rounded-lg border-2 border-blue-200 bg-blue-50 p-4">
           <div className="mb-3 flex items-center gap-2">
-            <div className="h-3 w-3 rounded bg-blue-500" />
+            <div className="h-3 w-3 rounded bg-blue-600" />
             <span className="font-medium text-blue-900">{parent1Name}</span>
           </div>
           <div className="space-y-2 text-sm">

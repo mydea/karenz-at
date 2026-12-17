@@ -96,6 +96,21 @@ export const INCOME_BASED_CONFIG = {
   bothParentsBoundToModel: true,
 } as const;
 
+// === Elternkarenz ===
+
+export const KARENZ_CONFIG = {
+  /** Karenz lasts until the 2nd birthday when both parents take Karenz */
+  maxMonthsBothParents: 24,
+  /** Only one parent in Karenz: ends with the 22nd month (births from 1.11.2023) */
+  maxMonthsSingleParent: 22,
+  /** Each Karenz part must last at least 2 months */
+  minPartMonths: 2,
+  /** Max. switches between parents (= 3 parts) */
+  maxSwitches: 2,
+  /** Max. overlap at the first switch */
+  maxOverlapDays: 31,
+} as const;
+
 // === Mutterschutz (Maternity Protection) ===
 
 export const MUTTERSCHUTZ_CONFIG = {
@@ -123,6 +138,8 @@ export const PARTNERSHIP_BONUS_CONFIG = {
   bonusAmountPerParent: 500,
   /** Minimum days each parent must take to qualify */
   minDaysPerParent: 124,
+  /** Split must be between 40:60 and 50:50 */
+  minSharePercent: 40,
 } as const;
 
 // === Familienbonus Plus ===

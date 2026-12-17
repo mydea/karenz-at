@@ -1,13 +1,14 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { useLocalStorage } from './useLocalStorage';
 import type {
   UserData,
   ParentData,
   ChildcareAllowanceModel,
-  DistributionBlock,
   BirthCondition,
+  KarenzPlan,
 } from '@/types';
 import { FLAT_RATE_CONFIG } from '@/data/constants';
+import { analyzePlan, createDefaultPlan, migrateBlocksToPlan } from '@/utils/plan';
 
 const STORAGE_KEY = 'karenz-user-data';
 
@@ -53,15 +54,45 @@ function migrateParentData(parent: OldParentData | ParentData): ParentData {
 }
 
 export function useUserData() {
-  const [userData, setUserData, clearUserData] = useLocalStorage<UserData>(
+  const [storedData, setUserData, clearUserData] = useLocalStorage<UserData>(
     STORAGE_KEY,
     DEFAULT_USER_DATA
   );
 
+  // Derive KBG blocks (and the Konto duration) from the Karenz plan
+  const planAnalysis = useMemo(
+    () => (storedData.karenzPlan ? analyzePlan(storedData, storedData.karenzPlan) : null),
+    [storedData]
+  );
+
+  const userData = useMemo<UserData>(() => {
+    if (!storedData.karenzPlan) {
+      return { ...storedData, distributionPlan: [] };
+    }
+    return {
+      ...storedData,
+      distributionPlan: planAnalysis?.kbgBlocks ?? [],
+      selectedModel:
+        storedData.selectedModel.type === 'flatRate' && planAnalysis?.kontoDays
+          ? { ...storedData.selectedModel, chosenDurationDays: planAnalysis.kontoDays }
+          : storedData.selectedModel,
+    };
+  }, [storedData, planAnalysis]);
+
   // Migrate old data format on first load
   useEffect(() => {
-    const oldParent1 = userData.parent1 as OldParentData;
-    const oldParent2 = userData.parent2 as OldParentData;
+    // Manually entered KBG blocks (old block builder) become a Karenz plan
+    if (!storedData.karenzPlan && storedData.distributionPlan?.length > 0) {
+      const migratedPlan = migrateBlocksToPlan(storedData.distributionPlan);
+      setUserData((prev) => ({
+        ...prev,
+        distributionPlan: [],
+        ...(migratedPlan ? { karenzPlan: migratedPlan } : {}),
+      }));
+    }
+
+    const oldParent1 = storedData.parent1 as OldParentData;
+    const oldParent2 = storedData.parent2 as OldParentData;
 
     // Check if migration is needed (old format had monthlySalary or missing employmentStatus)
     const needsMigration =
@@ -107,9 +138,18 @@ export function useUserData() {
     [setUserData]
   );
 
-  const updateDistributionPlan = useCallback(
-    (distributionPlan: DistributionBlock[]) => {
-      setUserData((prev) => ({ ...prev, distributionPlan }));
+  // Create a default plan if none exists yet (and no old blocks are waiting for migration)
+  const initKarenzPlan = useCallback(() => {
+    setUserData((prev) => {
+      if (prev.karenzPlan || prev.distributionPlan?.length > 0) return prev;
+      const defaultPlan = createDefaultPlan(prev.dueDate);
+      return defaultPlan ? { ...prev, karenzPlan: defaultPlan } : prev;
+    });
+  }, [setUserData]);
+
+  const updateKarenzPlan = useCallback(
+    (karenzPlan: KarenzPlan) => {
+      setUserData((prev) => ({ ...prev, karenzPlan }));
     },
     [setUserData]
   );
@@ -125,8 +165,8 @@ export function useUserData() {
     clearUserData();
   }, [clearUserData]);
 
-  // Check if at least one parent will take leave (for determining max duration)
-  const isBothParents = userData.distributionPlan.some((b) => b.parent === 'parent2');
+  // Both parents take Karenz if the plan has at least one switch
+  const isBothParents = planAnalysis?.isBothParents ?? false;
 
   // Check if data is complete enough for calculations
   // Note: For mothers without employment (notEmployed), income can be 0
@@ -143,10 +183,12 @@ export function useUserData() {
     updateParent1,
     updateParent2,
     updateSelectedModel,
-    updateDistributionPlan,
+    updateKarenzPlan,
+    initKarenzPlan,
     updateBirthConditions,
     resetData,
     isBothParents,
     isDataComplete,
+    planAnalysis,
   };
 }

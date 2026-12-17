@@ -4,6 +4,7 @@ import { Outlet, NavLink, useLocation } from 'react-router-dom';
 const navItems = [
   { to: '/', label: 'Start' },
   { to: '/einstellungen', label: 'Einstellungen' },
+  { to: '/plan', label: 'Karenzplan' },
   { to: '/zeitplan', label: 'Zeitplan' },
   { to: '/rechner', label: 'Rechner' },
   { to: '/faq', label: 'Information' },

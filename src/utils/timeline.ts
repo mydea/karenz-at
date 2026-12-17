@@ -5,6 +5,7 @@
 import type { UserData, TimelineEvent, DistributionBlock } from '@/types';
 import { calculateMutterschutz, hasWochengeldEntitlement } from './calculations';
 import { addDays, subtractDays, formatDateGerman, daysBetween, getTodayString } from './dates';
+import { analyzePlan, formatDay, fromDay, getParentName } from './plan';
 
 /**
  * Generate all timeline events based on user data.
@@ -131,9 +132,10 @@ export function generateTimelineEvents(userData: UserData): TimelineEvent[] {
 
   // === Employer Notification Deadlines ===
   // Mother must notify employer about Karenz (starting directly after Mutterschutz)
-  // at the latest by the end of the Mutterschutz period (§ 15 Abs. 3 MSchG)
+  // at the latest by the end of the Mutterschutz period (§ 15 Abs. 3 MSchG).
+  // With a Karenz plan, notifications are generated per Karenz part further below.
   const employerNotificationDeadline = mutterschutz.endDate;
-  if (employerNotificationDeadline) {
+  if (employerNotificationDeadline && !userData.karenzPlan) {
     events.push({
       id: 'employer-notification-mother',
       title: 'Karenz-Meldung Arbeitgeber (Mutter)',
@@ -225,24 +227,81 @@ export function generateTimelineEvents(userData: UserData): TimelineEvent[] {
     addDistributionPlanEvents(events, distributionPlan, parent1.name, parent2.name);
   }
 
-  // === Karenz End / Return to Work ===
-  // Calculate latest possible Karenz end (child's 2nd birthday)
-  const karenzMaxEnd = addDays(dueDate, 730); // ~2 years
-  if (karenzMaxEnd) {
+  // === Karenz plan: parts, employer notifications, return to work ===
+  const analysis = userData.karenzPlan ? analyzePlan(userData, userData.karenzPlan) : null;
+  if (analysis) {
+    analysis.parts.forEach((part) => {
+      const name = getParentName(userData, part.parent);
+      events.push({
+        id: `karenz-part-${part.index}`,
+        title: `Karenz: ${name}`,
+        description: `Karenzteil ${part.index + 1}: ${name} ist von ${formatDay(part.start)} bis ${formatDay(part.end)} in Karenz.`,
+        date: fromDay(part.start),
+        endDate: fromDay(part.end),
+        category: 'karenz',
+        parent: part.parent,
+        isPeriod: true,
+        faqLink: 'karenz-dauer',
+        priority: 18 + part.index,
+      });
+      events.push({
+        id: `karenz-notification-${part.index}`,
+        title: `Karenz-Meldung: ${name}`,
+        description:
+          `Spätester Termin für ${name}, den Karenzteil ab ${formatDay(part.start)} beim Arbeitgeber ` +
+          `zu melden (${part.notification.label}). Die Meldung muss Beginn und Dauer enthalten.`,
+        date: fromDay(part.notification.date),
+        category: 'employer',
+        parent: part.parent,
+        isPeriod: false,
+        faqLink: 'ag-meldung',
+        priority: 25 + part.index,
+      });
+    });
+
     events.push({
-      id: 'karenz-max-end',
-      title: 'Spätestes Karenz-Ende',
-      description:
-        'Karenz kann maximal bis zum 2. Geburtstag des Kindes dauern, wenn beide Eltern Karenz ' +
-        'nehmen. Nimmt nur ein Elternteil Karenz, endet sie mit dem 22. Lebensmonat ' +
-        '(Geburten ab 1.11.2023, Ausnahmen z.B. für Alleinerziehende). ' +
-        'Danach besteht Anspruch auf Rückkehr zum gleichen oder gleichwertigen Arbeitsplatz.',
-      date: karenzMaxEnd,
+      id: 'return-to-work',
+      title: 'Wiedereinstieg',
+      description: `Erster Arbeitstag nach der Karenz (letzter Karenztag: ${formatDay(analysis.end)}).`,
+      date: fromDay(analysis.returnToWork),
       category: 'karenz',
       isPeriod: false,
       faqLink: 'we-rechte',
+      priority: 14,
+    });
+
+    events.push({
+      id: 'karenz-max-end',
+      title: 'Spätestes Karenz-Ende',
+      description: analysis.isBothParents
+        ? 'Höchstanspruch, wenn beide Eltern Karenz nehmen: bis zum 2. Geburtstag des Kindes' +
+          (analysis.overlapDays ? ', verkürzt um die Überlappung.' : '.')
+        : 'Nimmt nur ein Elternteil Karenz, endet der Anspruch mit dem 22. Lebensmonat ' +
+          '(Ausnahme: Alleinerziehende).',
+      date: fromDay(analysis.maxKarenzEnd),
+      category: 'karenz',
+      isPeriod: false,
+      faqLink: 'karenz-dauer',
       priority: 15,
     });
+  } else {
+    // Without a plan: latest possible Karenz end (child's 2nd birthday)
+    const karenzMaxEnd = addDays(dueDate, 730);
+    if (karenzMaxEnd) {
+      events.push({
+        id: 'karenz-max-end',
+        title: 'Spätestes Karenz-Ende',
+        description:
+          'Karenz kann maximal bis zum 2. Geburtstag des Kindes dauern, wenn beide Eltern Karenz ' +
+          'nehmen. Nimmt nur ein Elternteil Karenz, endet sie mit dem 22. Lebensmonat ' +
+          '(Geburten ab 1.11.2023, Ausnahmen z.B. für Alleinerziehende).',
+        date: karenzMaxEnd,
+        category: 'karenz',
+        isPeriod: false,
+        faqLink: 'we-rechte',
+        priority: 15,
+      });
+    }
   }
 
   // Sort by date and priority
@@ -310,25 +369,6 @@ function addDistributionPlanEvents(
       faqLink: 'kbg-zuverdienst',
       priority: 22 + index * 2,
     });
-
-    // Employer notification for Karenz (3 months before block start)
-    if (index > 0) {
-      // For subsequent blocks (parent switches), notification needed
-      const notificationDate = subtractDays(block.startDate, 91);
-      if (notificationDate) {
-        events.push({
-          id: `karenz-notification-${index}`,
-          title: `Karenz-Meldung: ${parentName}`,
-          description: `Spätester Termin für ${parentName}, Karenz beim Arbeitgeber zu melden.`,
-          date: notificationDate,
-          category: 'employer',
-          parent: block.parent,
-          isPeriod: false,
-          faqLink: 'ag-meldung',
-          priority: 25 + index,
-        });
-      }
-    }
   });
 }
 

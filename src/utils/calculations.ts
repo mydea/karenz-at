@@ -244,7 +244,7 @@ export function isEligibleForIncomeBased(parent: ParentData): boolean {
 
 /**
  * Calculate partnership bonus.
- * €500 per parent if both take at least 124 days.
+ * €500 per parent if both take at least 124 days and the split is at least 40:60.
  */
 export function calculatePartnershipBonus(distributionPlan: DistributionBlock[]): number {
   const parent1Days = distributionPlan
@@ -255,9 +255,13 @@ export function calculatePartnershipBonus(distributionPlan: DistributionBlock[])
     .filter((b) => b.parent === 'parent2')
     .reduce((sum, b) => sum + b.durationDays, 0);
 
+  const totalDays = parent1Days + parent2Days;
+  const smallerShare = totalDays > 0 ? (Math.min(parent1Days, parent2Days) / totalDays) * 100 : 0;
+
   if (
     parent1Days >= PARTNERSHIP_BONUS_CONFIG.minDaysPerParent &&
-    parent2Days >= PARTNERSHIP_BONUS_CONFIG.minDaysPerParent
+    parent2Days >= PARTNERSHIP_BONUS_CONFIG.minDaysPerParent &&
+    smallerShare >= PARTNERSHIP_BONUS_CONFIG.minSharePercent
   ) {
     return PARTNERSHIP_BONUS_CONFIG.bonusAmountPerParent * 2;
   }
