@@ -30,55 +30,93 @@ export function PlanSummary({ analysis, parentNames }: PlanSummaryProps) {
         const rows: Array<[string, string]> = [];
         if (parent === 'parent1') {
           rows.push([
-            'Mutterschutz nach Geburt',
-            `${formatDuration(analysis.birth, analysis.karenzStart - 1)}${analysis.motherHasWochengeld ? ' · Wochengeld' : ''}`,
+            'Mutterschutz',
+            `${formatDuration(analysis.birth, analysis.karenzStart - 1)} (${analysis.postBirthMutterschutzDays} T.)`,
           ]);
         }
         rows.push([
           'Karenz',
           karenzDays > 0 ? `${formatDuration(0, karenzDays - 1)} (${karenzDays} T.)` : '–',
         ]);
-        if (analysis.isBothParents) {
-          rows.push(['Anteil Karenz (ohne Mutterschutz)', `${analysis.karenzShare[parent]} %`]);
-          rows.push(['Anteil seit Geburt', `${analysis.shareSinceBirth[parent]} %`]);
-          rows.push([
-            'Anteil seit Beginn des Mutterschutzes',
-            `${analysis.shareSinceMutterschutz[parent]} %`,
-          ]);
-        }
-        rows.push(['davon mit KBG', `${karenzDays - analysis.unpaidDays[parent]} T.`]);
-        rows.push(['davon unbezahlt', `${analysis.unpaidDays[parent]} T.`]);
+        rows.push(['mit KBG', `${karenzDays - analysis.unpaidDays[parent]} T.`]);
+        rows.push(['unbezahlt', `${analysis.unpaidDays[parent]} T.`]);
         rows.push([
-          'KBG gesamt',
-          `${formatEuro(analysis.kbgDays[parent] * analysis.dailyRates[parent])} (${formatRate(analysis.dailyRates[parent])} €/T.)`,
+          `KBG (${formatRate(analysis.dailyRates[parent])} €/Tag)`,
+          formatEuro(analysis.kbgDays[parent] * analysis.dailyRates[parent]),
         ]);
+
+        const shares = [
+          {
+            label: 'Karenz',
+            title: 'Anteil an der Karenz (ohne Mutterschutz)',
+            value: analysis.karenzShare[parent],
+          },
+          {
+            label: 'ab Geburt',
+            title: 'Anteil seit der Geburt (Mutterschutz nach der Geburt zählt für die Mutter)',
+            value: analysis.shareSinceBirth[parent],
+          },
+          {
+            label: 'ab Mutterschutz',
+            title: 'Anteil seit Beginn des Mutterschutzes (8 Wochen vor der Geburt)',
+            value: analysis.shareSinceMutterschutz[parent],
+          },
+        ];
 
         return (
           <section
             key={parent}
-            className="card space-y-3 border-t-4"
+            className="card space-y-4 border-t-4"
             style={{ borderTopColor: PARENT_COLORS[parent].solid }}
           >
             <h2 className="text-lg font-semibold text-gray-900">{parentNames[parent]}</h2>
+
+            {analysis.isBothParents && (
+              <div className="grid grid-cols-3 gap-2">
+                {shares.map((share) => (
+                  <div
+                    key={share.label}
+                    title={share.title}
+                    className="rounded-lg bg-gray-50 px-1 py-2 text-center"
+                  >
+                    <p className="text-xl font-semibold text-gray-900">{share.value} %</p>
+                    <p className="whitespace-nowrap text-xs text-gray-600">
+                      <span className="sr-only">{share.title}</span>
+                      <span aria-hidden="true">{share.label}</span>
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+
             <dl className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1.5 text-sm">
               {rows.map(([label, value]) => (
                 <div key={label} className="contents">
-                  <dt className="text-gray-600">{label}</dt>
-                  <dd className="text-right font-semibold text-gray-900">{value}</dd>
+                  <dt className="truncate text-gray-600">{label}</dt>
+                  <dd className="whitespace-nowrap text-right font-semibold text-gray-900">
+                    {value}
+                  </dd>
                 </div>
               ))}
             </dl>
             {parts.length > 0 && (
-              <div className="space-y-1 rounded-lg bg-gray-50 p-3 text-xs leading-relaxed text-gray-700">
+              <div className="space-y-2 rounded-lg bg-gray-50 p-3 text-xs text-gray-700">
                 {parts.map((part) => (
-                  <p key={part.index}>
-                    <span className="font-medium">
-                      Karenzteil {part.index + 1}: {formatDay(part.start)} – {formatDay(part.end)}
-                    </span>
-                    <br />
-                    Meldung beim Arbeitgeber bis {formatDay(part.notification.date)} (
-                    {part.notification.label})
-                  </p>
+                  <dl key={part.index} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3">
+                    <dt className="truncate font-medium text-gray-900">
+                      Karenzteil {part.index + 1}
+                    </dt>
+                    <dd className="whitespace-nowrap text-right font-medium text-gray-900">
+                      {formatDay(part.start)} – {formatDay(part.end)}
+                    </dd>
+                    <dt className="truncate">Meldung bis</dt>
+                    <dd
+                      className="whitespace-nowrap text-right"
+                      title={`Meldung beim Arbeitgeber ${part.notification.label}`}
+                    >
+                      {formatDay(part.notification.date)}
+                    </dd>
+                  </dl>
                 ))}
               </div>
             )}

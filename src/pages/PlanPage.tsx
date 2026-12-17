@@ -277,7 +277,7 @@ export default function PlanPage() {
         />
 
         <Legend parentNames={parentNames} />
-        {switchCount > 0 && openIndex === null && (
+        {switchCount > 0 && (
           <p className="text-xs text-gray-500">
             Tipp: Ziehen Sie die Regler oder klicken Sie darauf, um Datum und Überlappung genau
             einzustellen.
