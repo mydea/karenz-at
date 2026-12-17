@@ -1,6 +1,11 @@
 /**
  * Configuration constants for childcare allowance calculations.
  * All amounts in EUR, durations in days.
+ *
+ * Amounts reflect the 2025 values. Annual valorisation of family benefits
+ * (KBG, Familienzeitbonus, Familienbeihilfe, ...) is suspended for 2026–2028
+ * (Budgetbegleitgesetz 2027-2028, BGBl. I Nr. 62/2026), so they remain valid
+ * through 2028. Last verified: 2026-12.
  */
 
 // === Flat-Rate Childcare Allowance (Pauschales KBG / Konto) ===
@@ -127,6 +132,8 @@ export const FAMILIENBONUS_CONFIG = {
   monthlyAmount: 166.68,
   /** EUR per year per child */
   yearlyAmount: 2000,
+  // Note: From 2027, for children aged 4+ the bonus can only be split 50:50 or 75:25
+  // between parents (100:0 only in exceptions). Total per child is unchanged.
 } as const;
 
 // === Mehrlingszuschlag (Multiple birth supplement) ===

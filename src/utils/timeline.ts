@@ -45,8 +45,9 @@ export function generateTimelineEvents(userData: UserData): TimelineEvent[] {
         'Zeitraum für den Papamonat/Familienzeitbonus. Der Vater kann innerhalb dieser 91 Tage ' +
         '28–31 zusammenhängende Tage Familienzeit nehmen. Wichtig: Die Familienzeit kann erst ' +
         'beginnen, wenn die Mutter aus dem Krankenhaus entlassen wurde. Der Familienzeitbonus ' +
-        'beträgt €22,60 pro Tag. Die Meldung beim Arbeitgeber muss spätestens 3 Monate vor dem ' +
-        'errechneten Geburtstermin erfolgen (bei Frühgeburt: am Tag der Geburt).',
+        'beträgt €54,87 pro Tag. Der Papamonat muss beim Arbeitgeber spätestens 3 Monate vor dem ' +
+        'errechneten Geburtstermin vorangekündigt werden; der konkrete Antritt ist spätestens ' +
+        '1 Woche nach der Geburt bekanntzugeben.',
       date: dueDate,
       endDate: papamonatEnd,
       category: 'karenz',
@@ -129,16 +130,16 @@ export function generateTimelineEvents(userData: UserData): TimelineEvent[] {
   }
 
   // === Employer Notification Deadlines ===
-  // Mother must notify employer about Karenz at least 3 months before due date
-  // or at birth if premature
-  const employerNotificationDeadline = subtractDays(dueDate, 91); // ~3 months
+  // Mother must notify employer about Karenz (starting directly after Mutterschutz)
+  // at the latest by the end of the Mutterschutz period (§ 15 Abs. 3 MSchG)
+  const employerNotificationDeadline = mutterschutz.endDate;
   if (employerNotificationDeadline) {
     events.push({
       id: 'employer-notification-mother',
       title: 'Karenz-Meldung Arbeitgeber (Mutter)',
       description:
-        'Spätester Termin zur Bekanntgabe der Karenz beim Arbeitgeber. ' +
-        'Die Meldung muss Beginn und Dauer der Karenz enthalten.',
+        'Spätester Termin zur Bekanntgabe der Karenz beim Arbeitgeber, wenn die Karenz direkt ' +
+        'im Anschluss an den Mutterschutz beginnt. Die Meldung muss Beginn und Dauer der Karenz enthalten.',
       date: employerNotificationDeadline,
       category: 'employer',
       parent: 'parent1',
@@ -156,8 +157,8 @@ export function generateTimelineEvents(userData: UserData): TimelineEvent[] {
       title: 'Papamonat-Meldung Arbeitgeber',
       description:
         'Spätester Termin für den Vater, den Papamonat (Familienzeit) beim Arbeitgeber zu melden. ' +
-        'Die Meldung muss Beginn und voraussichtliche Dauer (28–31 Tage) enthalten. ' +
-        'Bei Frühgeburt kann die Meldung auch am Tag der Geburt erfolgen.',
+        'In der Vorankündigung ist der voraussichtliche Beginn anzugeben. Den konkreten ' +
+        'Antrittstermin muss der Vater spätestens 1 Woche nach der Geburt bekanntgeben.',
       date: fatherPapamonatNotification,
       category: 'employer',
       parent: 'parent2',
@@ -232,7 +233,9 @@ export function generateTimelineEvents(userData: UserData): TimelineEvent[] {
       id: 'karenz-max-end',
       title: 'Spätestes Karenz-Ende',
       description:
-        'Karenz kann maximal bis zum 2. Geburtstag des Kindes dauern. ' +
+        'Karenz kann maximal bis zum 2. Geburtstag des Kindes dauern, wenn beide Eltern Karenz ' +
+        'nehmen. Nimmt nur ein Elternteil Karenz, endet sie mit dem 22. Lebensmonat ' +
+        '(Geburten ab 1.11.2023, Ausnahmen z.B. für Alleinerziehende). ' +
         'Danach besteht Anspruch auf Rückkehr zum gleichen oder gleichwertigen Arbeitsplatz.',
       date: karenzMaxEnd,
       category: 'karenz',

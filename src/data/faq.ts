@@ -104,8 +104,8 @@ Wird das Kind nach dem errechneten Termin geboren, verlängert sich der Muttersc
     relatedIds: ['ms-wie-lange', 'wg-was-ist'],
     officialLinks: [
       {
-        label: 'Mutterschutz - oesterreich.gv.at',
-        url: 'https://www.oesterreich.gv.at/themen/arbeit_und_pension/mutterschaft_und_karenz/1/Seite.210410.html',
+        label: 'Beschäftigungsverbot (Mutterschutz) - AK',
+        url: 'https://wien.arbeiterkammer.at/beratung/berufundfamilie/mutterschutz/Beschaeftigungsverbot.html',
       },
     ],
   },
@@ -150,13 +150,13 @@ Auch wenn Sie sich fit fühlen und arbeiten möchten, ist es Ihrem Arbeitgeber *
 
 **Dauer:** Für die gesamte Dauer des Mutterschutzes (8 Wochen vor bis 8-12 Wochen nach der Geburt).
 
-Das Wochengeld ist **steuerfrei**, unterliegt aber dem Progressionsvorbehalt (erhöht den Steuersatz für das restliche Einkommen).`,
+Das Wochengeld ist **steuerfrei**.`,
     category: 'wochengeld',
     relatedIds: ['wg-hoehe', 'wg-antrag', 'ms-wann-beginnt'],
     officialLinks: [
       {
         label: 'Wochengeld - ÖGK',
-        url: 'https://www.gesundheitskasse.at/cdscontent/?contentid=10007.870043',
+        url: 'https://www.oegk.at/wochengeld',
       },
     ],
   },
@@ -181,7 +181,7 @@ Das Wochengeld ist **steuerfrei**, unterliegt aber dem Progressionsvorbehalt (er
 - Wird aus dem Versicherungswert berechnet
 - Bei GSVG-Versicherung
 
-Das Wochengeld ist **steuerfrei**, unterliegt aber dem Progressionsvorbehalt.`,
+Das Wochengeld ist **steuerfrei**.`,
     category: 'wochengeld',
     relatedIds: ['wg-was-ist', 'wg-anspruch', 'wg-arbeitslos', 'wg-geringfuegig'],
   },
@@ -189,15 +189,14 @@ Das Wochengeld ist **steuerfrei**, unterliegt aber dem Progressionsvorbehalt.`,
     id: 'wg-antrag',
     question: 'Wie beantrage ich Wochengeld?',
     answer: `**Antragsstellung:**
-1. Arbeitsunfähigkeitsmeldung durch Ihre Ärztin/Ihren Arzt oder Hebamme
-2. Automatische Weiterleitung an die ÖGK durch den Arzt
-3. Die ÖGK informiert auch Ihren Arbeitgeber
+1. Ihre Ärztin/Ihr Arzt stellt die **Bestätigung über den voraussichtlichen Geburtstermin** (Beginn der Schutzfrist) aus
+2. Ihr Arbeitgeber übermittelt die **Arbeits- und Entgeltbestätigung** elektronisch an die ÖGK
+3. Sie reichen die ärztliche Bestätigung bei der ÖGK ein (online über MeineSV, per Post oder persönlich)
 
-**Benötigte Unterlagen:**
-- Mutter-Kind-Pass mit bestätigtem Geburtstermin
-- Eventuell Gehaltsbestätigung vom Arbeitgeber
+**Nach der Geburt:**
+- Geburtsurkunde des Kindes an die ÖGK übermitteln, damit das Wochengeld für die Zeit nach der Geburt berechnet werden kann
 
-Das Wochengeld wird automatisch ausgezahlt, sobald die Meldung bei der ÖGK eingeht. Sie müssen keinen separaten Antrag stellen.`,
+**Tipp:** Kümmern Sie sich frühzeitig um die Unterlagen, damit das Wochengeld ohne Verzögerung ausgezahlt wird.`,
     category: 'wochengeld',
     relatedIds: ['wg-was-ist'],
   },
@@ -261,7 +260,7 @@ Geringfügig Beschäftigte sind nur unfallversichert. Für Wochengeld müssen Si
 Das sind ca. €366 pro Monat während des Mutterschutzes.
 
 **Selbstversicherung:**
-- Kostet ca. €70/Monat (2026)
+- Kostet ca. €83/Monat (2026: €83,49)
 - Bringt auch Pensionszeiten
 - Muss VOR Beginn des Mutterschutzes abgeschlossen sein
 
@@ -271,7 +270,7 @@ Das sind ca. €366 pro Monat während des Mutterschutzes.
     officialLinks: [
       {
         label: 'Geringfügig beschäftigt - AK',
-        url: 'https://www.arbeiterkammer.at/beratung/arbeitundrecht/Arbeitsverhaeltnisse/Geringfuegige_Beschaeftigung.html',
+        url: 'https://wien.arbeiterkammer.at/beratung/arbeitundrecht/arbeitszeit/sonderformenderarbeitszeit/geringfuegige_beschaeftigung.html',
       },
     ],
   },
@@ -312,7 +311,7 @@ Sie können Karenz nehmen, ohne KBG zu beziehen, und umgekehrt. Die meisten Elte
     officialLinks: [
       {
         label: 'Karenz - Arbeiterkammer',
-        url: 'https://www.arbeiterkammer.at/beratung/arbeitundrecht/karenz/index.html',
+        url: 'https://wien.arbeiterkammer.at/beratung/berufundfamilie/karenz/Karenz-Regelung.html',
       },
     ],
   },
@@ -323,23 +322,26 @@ Sie können Karenz nehmen, ohne KBG zu beziehen, und umgekehrt. Die meisten Elte
 - Nach den 8 Wochen Beschäftigungsverbot nach der Geburt (normale Geburt)
 - Nach den 12 Wochen (bei Kaiserschnitt, Frühgeburt, Komplikationen)
 
-**Für Väter:** Die Karenz kann bereits ab dem Tag der Geburt beginnen.
+**Für Väter:** Die Karenz kann frühestens im Anschluss an den Mutterschutz der Mutter beginnen. Nur wenn die Mutter keinen Mutterschutz hat (z.B. weil sie selbstständig ist), ist ein Beginn ab der Geburt möglich.
 
-**Meldepflicht:** Sie müssen die Karenz spätestens am **letzten Tag des Mutterschutzes** beim Arbeitgeber melden, wenn Sie diese direkt im Anschluss antreten wollen.`,
+**Meldepflicht:**
+- Mutter (Karenz direkt nach dem Mutterschutz): spätestens am **letzten Tag des Mutterschutzes**
+- Vater (Karenz direkt nach dem Mutterschutz der Mutter): spätestens **8 Wochen nach der Geburt**
+- Späterer Karenzbeginn: spätestens **3 Monate vorher**`,
     category: 'karenz',
     relatedIds: ['karenz-was-ist', 'ms-wie-lange', 'ag-meldung'],
   },
   {
     id: 'karenz-dauer',
     question: 'Wie lange kann ich in Karenz gehen?',
-    answer: `Die Karenz kann **bis zum 2. Geburtstag des Kindes** dauern.
+    answer: `Die Karenz kann **bis zum 2. Geburtstag des Kindes** dauern – allerdings nur, wenn sich **beide Eltern** die Karenz teilen (Geburten ab 1. November 2023).
+
+**Nimmt nur ein Elternteil Karenz**, endet der Anspruch mit dem **22. Lebensmonat** des Kindes. Die restlichen 2 Monate sind für den anderen Elternteil reserviert. Ausnahmen gelten für Alleinerziehende und wenn der andere Elternteil keinen Karenzanspruch hat (z.B. Selbstständige).
 
 **Aufteilung zwischen Eltern:**
-- Mindestens **2 Monate** muss jeder Elternteil nehmen
+- Jeder Karenzteil dauert mindestens **2 Monate**
 - Maximal **2 Teilungen** (= 3 Karenzteile) sind möglich
 - Die Karenzteile müssen nahtlos aneinander anschließen
-
-**Mindestdauer pro Karenzteil:** 2 Monate
 
 **Beispiel:** Mutter nimmt Karenz bis zum 1. Geburtstag, dann übernimmt der Vater bis zum 2. Geburtstag.
 
@@ -355,14 +357,14 @@ Sie können Karenz nehmen, ohne KBG zu beziehen, und umgekehrt. Die meisten Elte
 **Ausnahme - Karenz-Überlappung:**
 Beim ersten Wechsel zwischen den Eltern ist eine **Überlappung von maximal 1 Monat** möglich. In diesem Monat sind beide Eltern gleichzeitig in Karenz.
 
-**Väterfrühkarenz ("Papamonat"):**
-Der Vater kann innerhalb der ersten **3 Monate nach der Geburt** einen "Papamonat" von bis zu 31 Tagen nehmen. Dies läuft parallel zum Mutterschutz der Mutter und zählt nicht zur regulären Karenzzeit.`,
+**Papamonat:**
+Der Vater hat einen Rechtsanspruch auf eine Freistellung von bis zu **1 Monat** im Zeitraum zwischen Geburt und Ende des Mutterschutzes der Mutter. Dies läuft parallel zum Mutterschutz und zählt nicht zur regulären Karenzzeit.`,
     category: 'karenz',
     relatedIds: ['karenz-dauer', 'vk-papamonat'],
     officialLinks: [
       {
-        label: 'Aufteilung der Karenz - AK',
-        url: 'https://www.arbeiterkammer.at/beratung/arbeitundrecht/karenz/Aufteilung_der_Karenz.html',
+        label: 'Teilung der Karenz - AK',
+        url: 'https://wien.arbeiterkammer.at/beratung/berufundfamilie/karenz/Teilung_der_Karenz.html',
       },
     ],
   },
@@ -403,7 +405,9 @@ Der Vater kann innerhalb der ersten **3 Monate nach der Geburt** einen "Papamona
 **Vorteile:**
 - Keine Beschäftigungsvoraussetzung
 - Höhere Zuverdienstgrenze (€18.000/Jahr)
-- Flexible Dauer wählbar`,
+- Flexible Dauer wählbar
+
+**Hinweis:** Die Beträge werden 2026 bis 2028 nicht an die Inflation angepasst und bleiben auf dem Stand von 2025.`,
     category: 'kbg',
     relatedIds: ['kbg-was-ist', 'kbg-einkommensabhaengig', 'kbg-zuverdienst'],
   },
@@ -487,7 +491,7 @@ Der Vater kann innerhalb der ersten **3 Monate nach der Geburt** einen "Papamona
 **Benötigte Unterlagen:**
 - Geburtsurkunde des Kindes
 - Meldebestätigung (Hauptwohnsitz)
-- Nachweis über Mutter-Kind-Pass-Untersuchungen
+- Nachweis über die Eltern-Kind-Pass-Untersuchungen (früher Mutter-Kind-Pass)
 - Bei einkommensabhängigem KBG: Einkommensnachweise
 
 **Tipp:** Beantragen Sie das KBG möglichst früh nach der Geburt!`,
@@ -495,8 +499,8 @@ Der Vater kann innerhalb der ersten **3 Monate nach der Geburt** einen "Papamona
     relatedIds: ['kbg-was-ist'],
     officialLinks: [
       {
-        label: 'KBG beantragen - ÖGK',
-        url: 'https://www.gesundheitskasse.at/cdscontent/?contentid=10007.870038',
+        label: 'Kinderbetreuungsgeld - oesterreich.gv.at',
+        url: 'https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/finanzielle-unterstuetzungen/3/2/Seite.080621.html',
       },
     ],
   },
@@ -511,8 +515,8 @@ Der Vater kann innerhalb der ersten **3 Monate nach der Geburt** einen "Papamona
 - Das KBG-Verhältnis liegt zwischen 40:60 und 60:40
 
 **Antrag:**
-- Automatisch bei der letzten KBG-Auszahlung geprüft
-- Separater Antrag innerhalb von 124 Tagen nach Bezugsende
+- Kann gemeinsam mit dem KBG-Antrag gestellt werden
+- Sonst spätestens **124 Tage** nach Ende des KBG-Bezugs beantragen
 
 **Gilt für beide KBG-Modelle** (pauschal und einkommensabhängig).`,
     category: 'kbg',
@@ -523,25 +527,29 @@ Der Vater kann innerhalb der ersten **3 Monate nach der Geburt** einen "Papamona
   {
     id: 'vk-papamonat',
     question: 'Was ist der Papamonat (Familienzeitbonus)?',
-    answer: `Der "Papamonat" ermöglicht Vätern, **28 bis 31 Tage** nach der Geburt beim Kind zu sein.
+    answer: `Der "Papamonat" ermöglicht Vätern, rund um die Geburt bis zu einem Monat beim Kind zu sein.
 
-**Familienzeitbonus:**
-- **€54,87 pro Tag** (ca. €1.701 für 31 Tage) – Stand 2025/2026
-- Muss innerhalb von **91 Tagen nach der Geburt** bezogen werden
+**Arbeitsrechtlich (Papamonat):**
+- **Rechtsanspruch** auf unbezahlte Freistellung von bis zu 1 Monat (seit 1. September 2019)
+- Zeitraum: zwischen Geburt und Ende des Mutterschutzes der Mutter
+- Vorankündigung beim Arbeitgeber spätestens **3 Monate vor dem errechneten Geburtstermin**
+- Konkreten Antrittstermin spätestens **1 Woche nach der Geburt** bekanntgeben
+- Kündigungsschutz ab Vorankündigung bis 4 Wochen nach Ende des Papamonats
+
+**Familienzeitbonus (finanziell):**
+- **€54,87 pro Tag** (ca. €1.701 für 31 Tage) – 2025 bis 2028 unverändert
+- 28 bis 31 zusammenhängende Tage innerhalb von **91 Tagen nach der Geburt**
+- Voraussetzung: 182 Tage kranken- und pensionsversicherungspflichtige Erwerbstätigkeit vor Bezugsbeginn
+- Antrag spätestens **121 Tage nach der Geburt** bei der Krankenkasse
 - Keine Erwerbstätigkeit während dieser Zeit erlaubt
 
-**Arbeitsrechtlich:**
-- Kein Rechtsanspruch auf Freistellung!
-- Mit dem Arbeitgeber zu vereinbaren
-- Oft über Urlaub oder unbezahlte Freistellung geregelt
-
-**Achtung:** Der Familienzeitbonus wird vom späteren KBG-Anspruch abgezogen!`,
+**Gut zu wissen:** Für Geburten ab 1.1.2023 wird der Familienzeitbonus **nicht mehr** vom späteren KBG des Vaters abgezogen.`,
     category: 'vaeterkarenz',
     relatedIds: ['vk-rechte', 'karenz-aufteilung'],
     officialLinks: [
       {
-        label: 'Familienzeitbonus - Bundeskanzleramt',
-        url: 'https://www.bundeskanzleramt.gv.at/agenda/familie/kinderbetreuungsgeld/familienzeitbonus.html',
+        label: 'Familienzeitbonus - oesterreich.gv.at',
+        url: 'https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/finanzielle-unterstuetzungen/Seite.080623.html',
       },
     ],
   },
@@ -551,17 +559,17 @@ Der Vater kann innerhalb der ersten **3 Monate nach der Geburt** einen "Papamona
     answer: `Väter haben **dieselben Karenz-Rechte wie Mütter**:
 
 **Gleiche Rechte:**
-- Anspruch auf Karenz bis zum 2. Geburtstag
+- Anspruch auf Karenz (bis zum 2. Geburtstag, wenn beide Eltern Karenz nehmen)
 - Kündigungsschutz während der Karenz
 - Rückkehrrecht auf gleichwertigen Arbeitsplatz
 - Anspruch auf KBG
 
 **Besonderheiten für Väter:**
-- Karenz kann ab dem **Tag der Geburt** beginnen
-- Familienzeitbonus ("Papamonat") als zusätzliche Option
-- Mindestens 2 Monate Karenz müssen beim Vater liegen (wenn beide Eltern Karenz nehmen)
+- Karenz beginnt frühestens nach dem Mutterschutz der Mutter (ab Geburt nur, wenn die Mutter keinen Mutterschutz hat)
+- Papamonat (Rechtsanspruch) und Familienzeitbonus als zusätzliche Optionen
+- Nimmt nur die Mutter Karenz, endet diese mit dem 22. Lebensmonat – die letzten 2 Monate bis zum 2. Geburtstag sind für den Vater reserviert
 
-**Wichtig:** Meldung der Väterkarenz spätestens **8 Wochen vor Antritt** an den Arbeitgeber!`,
+**Wichtig:** Meldung der Väterkarenz an den Arbeitgeber spätestens **8 Wochen nach der Geburt** (wenn direkt im Anschluss an den Mutterschutz), sonst spätestens **3 Monate vor Antritt**.`,
     category: 'vaeterkarenz',
     relatedIds: ['karenz-was-ist', 'vk-papamonat', 'ks-wann'],
   },
@@ -589,7 +597,7 @@ Der Vater kann innerhalb der ersten **3 Monate nach der Geburt** einen "Papamona
     officialLinks: [
       {
         label: 'Kündigungsschutz - AK',
-        url: 'https://www.arbeiterkammer.at/beratung/arbeitundrecht/karenz/Kuendigungsschutz_waehrend_der_Karenz.html',
+        url: 'https://wien.arbeiterkammer.at/beratung/berufundfamilie/mutterschutz/Kuendigungsschutz.html',
       },
     ],
   },
@@ -608,7 +616,7 @@ Der Vater kann innerhalb der ersten **3 Monate nach der Geburt** einen "Papamona
 - Umstrukturierungen
 - Persönliche Gründe des Arbeitgebers
 
-**Wichtig:** Ohne Zustimmung des Gerichts ist jede Kündigung unwirksam! Sie müssen aber innerhalb von **2 Wochen** die Unwirksamkeit geltend machen.`,
+**Wichtig:** Ohne Zustimmung des Gerichts ist jede Kündigung unwirksam! Wusste der Arbeitgeber bei der Kündigung noch nichts von der Schwangerschaft, müssen Sie diese **innerhalb von 5 Arbeitstagen** nachträglich bekanntgeben.`,
     category: 'kuendigungsschutz',
     relatedIds: ['ks-wann'],
   },
@@ -625,8 +633,12 @@ Der Vater kann innerhalb der ersten **3 Monate nach der Geburt** einen "Papamona
 
 **Karenz:**
 - Spätestens am **letzten Tag des Mutterschutzes** (wenn direkt anschließend)
-- Sonst: **3 Monate vor Karenzbeginn**
-- Für Väter: **8 Wochen vor Karenzbeginn**
+- Vater (direkt nach dem Mutterschutz der Mutter): spätestens **8 Wochen nach der Geburt**
+- Späterer Karenzbeginn: **3 Monate vor Karenzbeginn**
+
+**Papamonat:**
+- Vorankündigung **3 Monate vor dem errechneten Geburtstermin**
+- Antrittstermin spätestens **1 Woche nach der Geburt**
 
 **Bei der Meldung angeben:**
 - Beginn der Karenz
@@ -668,7 +680,7 @@ Der Vater kann innerhalb der ersten **3 Monate nach der Geburt** einen "Papamona
     question: 'Was ist die Familienbeihilfe?',
     answer: `Die Familienbeihilfe ist eine **monatliche Geldleistung** für Eltern mit Kindern in Österreich.
 
-**Höhe (2025/2026):**
+**Höhe (2025 bis 2028 unverändert – die Valorisierung ist ausgesetzt):**
 - Ab Geburt: €138,40/Monat
 - Ab 3 Jahren: €148,00/Monat
 - Ab 10 Jahren: €171,80/Monat
@@ -709,7 +721,7 @@ Die Familienbeihilfe wird **steuerfrei** ausbezahlt.`,
 **Voraussetzung:**
 - Ausreichende Steuerlast (sonst geht der Bonus teilweise verloren)
 - Familienbeihilfenbezug für das Kind
-- Kann zwischen den Eltern aufgeteilt werden
+- Kann zwischen den Eltern aufgeteilt werden – **ab 2027** für Kinder ab 4 Jahren nur noch im Verhältnis 50:50 oder 75:25 (100:0 nur noch in Ausnahmefällen, z.B. bei erhöhter Familienbeihilfe)
 
 **Achtung:** Der Familienbonus ist kein Geld, das Sie überwiesen bekommen, sondern eine Reduktion Ihrer Lohnsteuer!
 
@@ -730,13 +742,13 @@ Die Familienbeihilfe wird **steuerfrei** ausbezahlt.`,
 - Gleiche Arbeitsbedingungen
 
 **Elternteilzeit:**
-- Rechtsanspruch in Betrieben mit mehr als 20 Mitarbeitern
-- Bis zum 7. Geburtstag des Kindes (bei Karenz)
+- Rechtsanspruch in Betrieben mit mehr als 20 Mitarbeitern (bei mind. 3 Jahren Beschäftigung)
+- Bis zum 7. Geburtstag des Kindes (bzw. späteren Schuleintritt)
 - Arbeitszeit und Lage können Sie vorschlagen
 
 **Kündigungsschutz:**
 - Läuft noch 4 Wochen nach Karenz-Ende weiter
-- Bei Elternteilzeit: bis 4 Wochen nach Ende der Teilzeit
+- Bei Elternteilzeit: bis 4 Wochen nach Ende der Teilzeit, längstens bis 4 Wochen nach dem 4. Geburtstag (danach Motivkündigungsschutz)
 
 **Wichtig:** Schriftlich und fristgerecht die Rückkehr ankündigen!`,
     category: 'wiedereinstieg',
@@ -744,7 +756,7 @@ Die Familienbeihilfe wird **steuerfrei** ausbezahlt.`,
     officialLinks: [
       {
         label: 'Wiedereinstieg nach der Karenz - AK',
-        url: 'https://www.arbeiterkammer.at/beratung/arbeitundrecht/karenz/Wiedereinstieg_ins_Berufsleben.html',
+        url: 'https://wien.arbeiterkammer.at/beratung/berufundfamilie/wiedereinstieg/index.html',
       },
     ],
   },
@@ -757,8 +769,8 @@ Die Familienbeihilfe wird **steuerfrei** ausbezahlt.`,
 - Sie die Teilzeit spätestens **3 Monate vorher** beantragen
 
 **Dauer:**
-- Bis zum **7. Geburtstag** des Kindes (wenn Sie vorher in Karenz waren)
-- Bis zum **4. Geburtstag**, wenn Sie nicht in Karenz waren
+- Bis zum **7. Geburtstag** des Kindes (bzw. späteren Schuleintritt)
+- Die Arbeitszeit muss um mindestens **20%** reduziert werden und darf **12 Wochenstunden** nicht unterschreiten
 
 **Sie können vorschlagen:**
 - Gewünschte Arbeitszeit (Stunden pro Woche)
@@ -767,13 +779,13 @@ Die Familienbeihilfe wird **steuerfrei** ausbezahlt.`,
 
 **Kündigungsschutz:** Auch während der Elternteilzeit!
 
-**Kleine Betriebe:** Vereinbarung mit dem Arbeitgeber nötig (kein Rechtsanspruch).`,
+**Kleine Betriebe / kürzere Beschäftigung:** Vereinbarte Elternteilzeit mit dem Arbeitgeber bis zum **4. Geburtstag** des Kindes (kein Rechtsanspruch).`,
     category: 'wiedereinstieg',
     relatedIds: ['we-rechte'],
     officialLinks: [
       {
         label: 'Elternteilzeit - AK',
-        url: 'https://www.arbeiterkammer.at/beratung/arbeitundrecht/karenz/Elternteilzeit.html',
+        url: 'https://wien.arbeiterkammer.at/beratung/berufundfamilie/elternteilzeit/index.html',
       },
     ],
   },

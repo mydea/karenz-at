@@ -231,7 +231,7 @@ export default function FaqPage() {
         </p>
         <div className="mt-4 flex flex-wrap justify-center gap-3">
           <a
-            href="https://www.arbeiterkammer.at/beratung/arbeitundrecht/karenz/index.html"
+            href="https://wien.arbeiterkammer.at/beratung/berufundfamilie/karenz/index.html"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50"
@@ -247,7 +247,7 @@ export default function FaqPage() {
             Arbeiterkammer
           </a>
           <a
-            href="https://www.oesterreich.gv.at/themen/arbeit_und_pension/mutterschaft_und_karenz.html"
+            href="https://www.oesterreich.gv.at/de/themen/arbeit_beruf_und_pension/Karenz-und-Mutterschutz"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50"
@@ -263,7 +263,7 @@ export default function FaqPage() {
             oesterreich.gv.at
           </a>
           <a
-            href="https://www.gesundheitskasse.at/cdscontent/?contentid=10007.870038"
+            href="https://www.oegk.at/"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50"
