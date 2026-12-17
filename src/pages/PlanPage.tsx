@@ -223,15 +223,15 @@ export default function PlanPage() {
         {analysis.isBothParents && (
           <div className="space-y-1.5 pt-1">
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-700">
-              <span className="font-semibold">Aufteilung der Karenz:</span>
+              <span className="font-semibold">Aufteilung seit Geburt:</span>
               {(['parent1', 'parent2'] as const).map((p) => (
                 <span key={p} className="flex items-center gap-1.5">
                   <span className={`h-2.5 w-2.5 rounded-sm ${PARENT_COLORS[p].swatch}`} />
-                  {parentNames[p]} <strong>{analysis.karenzShare[p]} %</strong>
+                  {parentNames[p]} <strong>{analysis.shareSinceBirth[p]} %</strong>
                   <span className="text-gray-500">
                     (
-                    {analysis.karenzDays[p] > 0
-                      ? formatDuration(0, analysis.karenzDays[p] - 1)
+                    {analysis.daysSinceBirth[p] > 0
+                      ? formatDuration(0, analysis.daysSinceBirth[p] - 1)
                       : '–'}
                     )
                   </span>
@@ -243,7 +243,7 @@ export default function PlanPage() {
                 <div
                   key={p}
                   className={PARENT_COLORS[p].swatch}
-                  style={{ width: `${analysis.karenzShare[p]}%` }}
+                  style={{ width: `${analysis.shareSinceBirth[p]}%` }}
                 />
               ))}
             </div>

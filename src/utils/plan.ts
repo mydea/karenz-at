@@ -180,9 +180,14 @@ export interface PlanAnalysis {
   karenzDays: Record<ParentKey, number>;
   unpaidDays: Record<ParentKey, number>;
   /** Share of Karenz time (after Mutterschutz), in percent */
+  /** Share of Karenz time (after the Mutterschutz), in percent */
   karenzShare: Record<ParentKey, number>;
+  /** Days at home since birth per parent (Mutterschutz after birth counted for the mother) */
+  daysSinceBirth: Record<ParentKey, number>;
+  /** Share of time since birth, Mutterschutz after birth counted for the mother, in percent */
+  shareSinceBirth: Record<ParentKey, number>;
   /** Share of time from birth, Mutterschutz counted for the mother, in percent */
-  shareFromBirth: Record<ParentKey, number>;
+  shareSinceMutterschutz: Record<ParentKey, number>;
   partnershipBonus: number;
   checks: PlanCheck[];
 }
@@ -432,10 +437,21 @@ export function analyzePlan(userData: UserData, plan: KarenzPlan): PlanAnalysis 
     parent1: percent(karenzDays.parent1, karenzTotal),
     parent2: karenzTotal > 0 ? 100 - percent(karenzDays.parent1, karenzTotal) : 0,
   };
-  const fromBirthTotal = karenzTotal + postBirthMutterschutzDays;
-  const shareFromBirth = {
-    parent1: percent(karenzDays.parent1 + postBirthMutterschutzDays, fromBirthTotal),
-    parent2: 100 - percent(karenzDays.parent1 + postBirthMutterschutzDays, fromBirthTotal),
+  // Mutterschutz counts for the mother; overlap days count for both parents
+  const daysSinceBirth = {
+    parent1: karenzDays.parent1 + postBirthMutterschutzDays,
+    parent2: karenzDays.parent2,
+  };
+  const sinceBirthTotal = karenzTotal + postBirthMutterschutzDays;
+  const shareSinceBirth = {
+    parent1: percent(daysSinceBirth.parent1, sinceBirthTotal),
+    parent2: 100 - percent(daysSinceBirth.parent1, sinceBirthTotal),
+  };
+  const preBirthMutterschutzDays = birth - msStart;
+  const sinceMsTotal = sinceBirthTotal + preBirthMutterschutzDays;
+  const shareSinceMutterschutz = {
+    parent1: percent(daysSinceBirth.parent1 + preBirthMutterschutzDays, sinceMsTotal),
+    parent2: 100 - percent(daysSinceBirth.parent1 + preBirthMutterschutzDays, sinceMsTotal),
   };
 
   const maxPaidEnd =
@@ -474,7 +490,7 @@ export function analyzePlan(userData: UserData, plan: KarenzPlan): PlanAnalysis 
   } else {
     checks.push({
       level: 'ok',
-      message: `Innerhalb des Höchstanspruchs (spätestens ${formatDay(maxKarenzEnd)}).`,
+      message: `Innerhalb des Höchstanspruchs der Karenz (max. ${formatDay(maxKarenzEnd)}).`,
     });
   }
 
@@ -594,7 +610,9 @@ export function analyzePlan(userData: UserData, plan: KarenzPlan): PlanAnalysis 
     karenzDays,
     unpaidDays,
     karenzShare,
-    shareFromBirth,
+    daysSinceBirth,
+    shareSinceBirth,
+    shareSinceMutterschutz,
     partnershipBonus,
     checks,
   };

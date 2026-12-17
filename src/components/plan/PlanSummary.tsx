@@ -39,10 +39,11 @@ export function PlanSummary({ analysis, parentNames }: PlanSummaryProps) {
           karenzDays > 0 ? `${formatDuration(0, karenzDays - 1)} (${karenzDays} T.)` : '–',
         ]);
         if (analysis.isBothParents) {
-          rows.push(['Anteil an der Karenz', `${analysis.karenzShare[parent]} %`]);
+          rows.push(['Anteil Karenz (ohne Mutterschutz)', `${analysis.karenzShare[parent]} %`]);
+          rows.push(['Anteil seit Geburt', `${analysis.shareSinceBirth[parent]} %`]);
           rows.push([
-            'Anteil ab Geburt (inkl. Mutterschutz)',
-            `${analysis.shareFromBirth[parent]} %`,
+            'Anteil seit Beginn des Mutterschutzes',
+            `${analysis.shareSinceMutterschutz[parent]} %`,
           ]);
         }
         rows.push(['davon mit KBG', `${karenzDays - analysis.unpaidDays[parent]} T.`]);

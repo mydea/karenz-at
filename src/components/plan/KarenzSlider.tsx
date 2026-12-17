@@ -206,7 +206,7 @@ export function KarenzSlider({
         {/* Overlap of the first part with the second */}
         {analysis.overlap && (
           <div
-            className="pointer-events-none absolute top-0 h-[40%] border-b-2 border-white"
+            className="pointer-events-none absolute top-0 h-1/2"
             title="Überlappung"
             style={{
               left: `${pct(analysis.overlap.start)}%`,
